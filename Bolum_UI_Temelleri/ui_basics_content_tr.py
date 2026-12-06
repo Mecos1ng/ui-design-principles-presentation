@@ -49,7 +49,7 @@ dict(
  title="Sade ekranlar daha hızlı kullanılır",
  caption="Veri: Tuch vd., 2012 {tuch}; Hick, 1952 {hick}; öneriler: Whitenton, 2013 {whitenton}. Ekranlar: kendi çizimimiz.",
  bullets=[
-  'İnsanlar bir ekranın ne kadar kalabalık olduğuna bir saniyeden kısa sürede karar verir ve en çok sade, tanıdık düzenleri beğenir {tuch}.',
+  'İnsanlar bir web sitesinin ne kadar kalabalık olduğuna saniyenin onda birinden kısa sürede karar verir ve en çok sade, tanıdık düzenleri beğenir {tuch}.',
   'Seçenek arttıkça karar vermek uzar (Hick Yasası) {hick}.',
   'İyi bir uygulama insanların bildiği düzenleri kullanır ve bilgileri kullanıcı yerine hatırlar {whitenton}.',
  ],
@@ -67,21 +67,21 @@ dict(
 ),
 dict(
  title="Kullanıcılar en iyi ve en kötü nereye dokunuyor",
- caption="Veri: Hoober, UXmatters, 2017 {hoober17c} ve 2013 {hoober13b}; Henze vd., 2011 {henze}. Isı haritasını bu değerlerle biz çizdik.",
+ caption="Veri: Hoober, UXmatters, 2013 {hoober13b} ve 2017 {hoober17c}; Henze vd., 2011 {henze}. Şematik bölgeleri bu değerlerle biz çizdik, ölçülmüş bir ısı haritası değildir.",
  bullets=[
-  'İnsanların neredeyse yarısı (%49) telefonunu tek elle kullanır {hoober13}.',
+  'Ekrana dokunan insanların neredeyse yarısı (%49) tek elini kullandı {hoober13}.',
   'İnsanlar ekranın ortasını tercih eder {hoober17a}. Ortada 7 milimetrelik (mm) bir buton yeterlidir, köşelerde ise yaklaşık 12 mm gerekir {hoober17c}.',
-  'Üst ve alt kenarlara dokunmak yanlardan daha zordur {hoober13b}, bu yüzden ana butonlar ortada olmalıdır.',
+  'Üst ve alt kenarlara dokunmak yanlardan daha zordur {hoober13b} ve hata oranı ekrandaki yere göre değişir {henze}. Bu yüzden ana butonlar ortada olmalıdır.',
  ],
  script=_S[6]["tr"],
 ),
 dict(
- title="Kullanıcılar sayfada nereye bakıyor",
- caption="Veri: Fessenden, Nielsen Norman Group, 2018 (göz izleme çalışması) {fessenden}.",
+ title="Kullanıcılar bir web sayfasında nereye bakıyor",
+ caption="Veri: Fessenden, Nielsen Norman Group, 2018 {fessenden}, masaüstü ekranlarla (1920×1080) göz izleme çalışması. Telefon için çıkarım bizim yorumumuz.",
  bullets=[
   "2018'deki bir göz izleme çalışmasında insanlar zamanlarının %57'sini ilk ekranda, sadece %17'sini ikinci ekranda geçirdi {fessenden}.",
   "İnsanlar 2010'a göre daha çok kaydırıyor ama sayfanın üstü hâlâ en çok dikkati çekiyor {fessenden}.",
-  'Telefon ekranı daha küçük olduğu için en önemli içerik en üstte olmalıdır.',
+  'Çalışmada masaüstü ekranlar kullanıldı. Telefon ekranı daha küçük olduğu için bizce en önemli içerik en üstte olmalıdır.',
  ],
  script=_S[7]["tr"],
 ),
@@ -160,7 +160,7 @@ LABELS = {
     "Centre, about 7 mm": "Orta, yaklaşık 7 mm",
     "preferred for looking and tapping, most accurate": "bakmak ve dokunmak için tercih edilir, en isabetli",
     "Sides": "Yanlar", "slightly harder than the centre": "ortadan biraz daha zor",
-    "Top and bottom, 10–12 mm": "Üst ve alt, 10–12 mm", "much harder than the sides": "yanlardan çok daha zor",
+    "Top and bottom edges": "Üst ve alt kenarlar", "10–12 mm between buttons, much harder than the sides": "butonlar arası 10–12 mm, yanlardan çok daha zor", "10–12 mm\napart": "10–12 mm\naralık", "Size and spacing for accurate taps": "Doğru dokunuş için boyut ve aralık",
     "Corners, about 12 mm": "Köşeler, yaklaşık 12 mm", "least accurate area": "en az isabetli bölge",
     "With one hand and a bag,\nfar corner errors can be > 30 mm": "Tek el ve elde çantayla,\nuzak köşede hata > 30 mm olabilir",
     # attention_chart

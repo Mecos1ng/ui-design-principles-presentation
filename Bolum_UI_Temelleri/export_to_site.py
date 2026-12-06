@@ -36,9 +36,9 @@ data[-1].update(
     et="Closing and handover", tt="Kapanış ve söz devri",
     tip="Teşekkür et ve 2. konuşmacıya dön. Sorular 3. part'tan sonra alınacak.",
     en="So, keep the screen simple, guide the eye, and put important things where people look and tap. "
-       "Thank you for listening. Now [Name 2] will continue.",
+       "Thank you for listening. Now [Name 2] will talk about layout, navigation and readable text.",
     tr="Yani ekranı sade tutun, gözü yönlendirin ve önemli şeyleri insanların baktığı ve dokunduğu yere koyun. "
-       "Dinlediğiniz için teşekkürler. Şimdi [Name 2] devam edecek.")
+       "Dinlediğiniz için teşekkürler. Şimdi [Name 2] yerleşim, gezinme ve okunabilir metin hakkında konuşacak.")
 
 # ---------------------------------------------------------------- blocks
 NAV = '  <button data-tab="ui">🧩 Part 1 · Slides</button>\n'

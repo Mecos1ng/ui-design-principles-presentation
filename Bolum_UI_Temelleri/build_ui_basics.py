@@ -32,6 +32,8 @@ else:
     import ui_basics_content as C
 LABELS = getattr(C, "LABELS", {})
 import speech_script as SP
+import ui_basics_content as _EN
+NUM = {k: i for i, k in enumerate(_EN.ORDER, 1)}  # citation numbers for text drawn inside visuals
 
 
 def L(t):
@@ -330,9 +332,9 @@ def touch_heatmap(s):
     cols = [0.2, 0.6, 0.2]
     rows = [0.17, 0.66, 0.17]
     cells = {
-        (0, 0): (HOT_BAD, "12 mm", WHITE), (0, 1): (HOT_WARN, "10–12 mm", DARK), (0, 2): (HOT_BAD, "12 mm", WHITE),
+        (0, 0): (HOT_BAD, "12 mm", WHITE), (0, 1): (HOT_WARN, L("10–12 mm\napart"), DARK), (0, 2): (HOT_BAD, "12 mm", WHITE),
         (1, 0): (HOT_OK, "", DARK), (1, 1): (HOT_GOOD, L("7 mm\n\nmost\npreferred,\nmost\naccurate"), WHITE), (1, 2): (HOT_OK, "", DARK),
-        (2, 0): (HOT_BAD, "12 mm", WHITE), (2, 1): (HOT_WARN, "10–12 mm", DARK), (2, 2): (HOT_BAD, "12 mm", WHITE),
+        (2, 0): (HOT_BAD, "12 mm", WHITE), (2, 1): (HOT_WARN, L("10–12 mm\napart"), DARK), (2, 2): (HOT_BAD, "12 mm", WHITE),
     }
     y = sy
     for r, rh in enumerate(rows):
@@ -343,17 +345,17 @@ def touch_heatmap(s):
                 color=fc, bold=True, shape=MSO_SHAPE.RECTANGLE, lw=1.5)
             x += cw * sw
         y += rh * sh
-    text(s, 9.95, VY, 2.6, 0.6, L("Target size needed for accurate taps"), 13, NAVY, bold=True)
+    text(s, 9.95, VY, 2.6, 0.6, L("Size and spacing for accurate taps"), 13, NAVY, bold=True)
     legend = [(HOT_GOOD, L("Centre, about 7 mm"), L("preferred for looking and tapping, most accurate")),
               (HOT_OK, L("Sides"), L("slightly harder than the centre")),
-              (HOT_WARN, L("Top and bottom, 10–12 mm"), L("much harder than the sides")),
+              (HOT_WARN, L("Top and bottom edges"), L("10–12 mm between buttons, much harder than the sides") + f" [{NUM['hoober13b']}]"),
               (HOT_BAD, L("Corners, about 12 mm"), L("least accurate area"))]
     for i, (col, k, v) in enumerate(legend):
         yy = 2.2 + i * 0.85
         box(s, 9.95, yy + 0.04, 0.3, 0.3, fill=col, shape=MSO_SHAPE.RECTANGLE)
         text(s, 10.35, yy, 2.2, 0.35, k, 12, DARK, bold=True)
         text(s, 10.35, yy + 0.32, 2.2, 0.5, v, 10, GREY)
-    box(s, 9.95, 5.6, 2.55, 0.6, fill=PALE, line=LINE, t=L("With one hand and a bag,\nfar corner errors can be > 30 mm"), size=10, color=DARK, radius=0.1)
+    box(s, 9.95, 5.55, 2.55, 0.7, fill=PALE, line=LINE, t=L("With one hand and a bag,\nfar corner errors can be > 30 mm") + f" [{NUM['hoober17c']}]", size=10, color=DARK, radius=0.1)
 
 
 def attention_chart(s):

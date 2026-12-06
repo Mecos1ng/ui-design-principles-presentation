@@ -16,18 +16,18 @@ dict(
 dict(
  slide=2, en_title="Outline of this part", tr_title="Bu bölümün planı",
  tip="Bu slaytta kısa kal. Sadece üç konuyu say.",
- en="""I have three topics. What a user interface, or UI, is, why simple screens are easier to use, and how a screen guides our eyes and fingers.""",
- tr="""Üç konum var. Kullanıcı arayüzünün, yani UI'ın ne olduğu, sade ekranların neden daha kolay kullanıldığı ve bir ekranın gözümüzü ve parmağımızı nasıl yönlendirdiği.""",
+ en="""I have three topics. First, what a user interface, or UI, is. Second, why simple screens are easier to use. Third, how a screen guides our eyes and fingers.""",
+ tr="""Üç konum var. Birincisi, kullanıcı arayüzünün, yani UI'ın ne olduğu. İkincisi, sade ekranların neden daha kolay kullanıldığı. Üçüncüsü, bir ekranın gözümüzü ve parmağımızı nasıl yönlendirdiği.""",
 ),
 dict(
  slide=3, en_title="What is a user interface?", tr_title="Kullanıcı arayüzü nedir?",
  tip="'Physical' derken diyagramdaki telefona, 'logical' derken ekrandaki menülere işaret et.",
- en="""The National Institute of Standards and Technology, or NIST, is a standards institute in the United States. NIST says that a user interface is the way people interact with a system. On a phone, the screen is the physical part. The menus and icons on the screen are the logical part.
+ en="""The National Institute of Standards and Technology, or NIST, is a standards institute in the United States. NIST says that a user interface is the physical or logical way people interact with a system. On a phone, the screen is the physical part. The menus and icons on the screen are the logical part.
 
-UI is not the same as UX. UX means user experience. It is the whole experience with a product, and the UI is only one part of it.""",
- tr="""ABD Ulusal Standartlar ve Teknoloji Enstitüsü, yani NIST, Amerika'da bir standart kurumudur. NIST'e göre kullanıcı arayüzü, insanların bir sistemle etkileşim kurma yoludur. Bir telefonda ekran fiziksel kısımdır. Ekrandaki menüler ve ikonlar ise mantıksal kısımdır.
+UX means user experience. It is the whole experience with a product, and the UI is only one part of it.""",
+ tr="""ABD Ulusal Standartlar ve Teknoloji Enstitüsü, yani NIST, Amerika'da bir standart kurumudur. NIST'e göre kullanıcı arayüzü, insanların bir sistemle etkileşim kurduğu fiziksel veya mantıksal yoldur. Bir telefonda ekran fiziksel kısımdır. Ekrandaki menüler ve ikonlar ise mantıksal kısımdır.
 
-UI ile UX aynı şey değildir. UX, kullanıcı deneyimi demektir. Bir ürünle yaşanan deneyimin tamamıdır ve UI bunun sadece bir parçasıdır.""",
+UX, kullanıcı deneyimi demektir. Bir ürünle yaşanan deneyimin tamamıdır ve UI bunun sadece bir parçasıdır.""",
 ),
 dict(
  slide=4, en_title="Cognitive load and our small memory", tr_title="Bilişsel yük ve küçük hafızamız",
@@ -42,10 +42,10 @@ Kısa süreli hafızamız da küçüktür. 1956'da Miller, aklımızda yaklaşı
 dict(
  slide=5, en_title="Simple screens are faster to use", tr_title="Sade ekranlar daha hızlı kullanılır",
  tip="'Look at the two screens' derken önce soldaki kalabalık ekranı, sonra sağdaki sade ekranı göster.",
- en="""So how can we make the work easier? We can show less. In 2012, researchers from Google and the University of Basel showed websites to people very quickly. People decided in less than a second if a page looked busy, and they liked simple pages the most.
+ en="""So how can we make the work easier? We can show less. In 2012, researchers from Google and the University of Basel showed websites to people very quickly. People decided in less than a tenth of a second if a page looked busy, and they liked simple and familiar pages the most.
 
 Hick's Law tells us that more choices make us slower. Look at the two screens. The first one has nine buttons, and we don't know where to start. The second one has one big button, so the next step is easy to see.""",
- tr="""Peki işi nasıl kolaylaştırabiliriz? Daha az şey gösterebiliriz. 2012'de Google ve Basel Üniversitesi'nden araştırmacılar insanlara web sitelerini çok kısa süre gösterdi. İnsanlar bir sayfanın kalabalık görünüp görünmediğine bir saniyeden kısa sürede karar verdi ve en çok sade sayfaları beğendi.
+ tr="""Peki işi nasıl kolaylaştırabiliriz? Daha az şey gösterebiliriz. 2012'de Google ve Basel Üniversitesi'nden araştırmacılar insanlara web sitelerini çok kısa süre gösterdi. İnsanlar bir sayfanın kalabalık görünüp görünmediğine saniyenin onda birinden kısa sürede karar verdi ve en çok sade ve tanıdık sayfaları beğendi.
 
 Hick Yasası bize seçenekler arttıkça yavaşladığımızı söyler. İki ekrana bakın. Birincisinde dokuz buton var ve nereden başlayacağımızı bilmiyoruz. İkincisinde tek bir büyük buton var, bu yüzden bir sonraki adım kolayca görülüyor.""",
 ),
@@ -62,22 +62,22 @@ Bu ekranda önce büyük başlığı okuyoruz, sonra mavi butonu görüyoruz ve 
 dict(
  slide=7, en_title="Where users tap best and worst", tr_title="Kullanıcılar en iyi ve en kötü nereye dokunuyor",
  tip="Isı haritasında önce yeşil ortayı, sonra kırmızı köşeleri göster.",
- en="""But where do people really tap? Steven Hoober watched more than one thousand three hundred people using their phones. Almost half of them used only one hand.
+ en="""Now, where do people really tap? Steven Hoober made more than one thousand three hundred observations of people using their phones. Almost half of the people who touched the screen used only one hand.
 
-Look at the map of the screen. People like the centre most, and they tap most correctly there. In the centre, a button of seven millimetres is enough, but in the corners it needs about twelve. A study of over one hundred and twenty million taps also shows more mistakes near the edges. So the main buttons should be in the middle.""",
- tr="""Peki insanlar gerçekte nereye dokunuyor? Steven Hoober bin üç yüzden fazla insanı telefonlarını kullanırken gözlemledi. Bunların neredeyse yarısı tek elini kullanıyordu.
+Look at the map of the screen. People like the centre most, and they tap most accurately there. In the centre, a button of seven millimetres is enough, but in the corners it needs about twelve. So the main buttons should be in the middle, away from the corners.""",
+ tr="""Peki insanlar gerçekte nereye dokunuyor? Steven Hoober, telefonlarını kullanan insanlar üzerinde bin üç yüzden fazla gözlem yaptı. Ekrana dokunanların neredeyse yarısı tek elini kullanıyordu.
 
-Ekranın haritasına bakın. İnsanlar en çok ortayı seviyor ve en doğru dokunuşları da orada yapıyor. Ortada yedi milimetrelik bir buton yeterli, ama köşelerde yaklaşık on iki milimetre gerekiyor. Yüz yirmi milyondan fazla dokunuşu inceleyen bir çalışma da kenarlarda daha çok hata yapıldığını gösteriyor. Bu yüzden ana butonlar ortada olmalı.""",
+Ekranın haritasına bakın. İnsanlar en çok ortayı seviyor ve en isabetli dokunuşları da orada yapıyor. Ortada yedi milimetrelik bir buton yeterli, ama köşelerde yaklaşık on iki milimetre gerekiyor. Bu yüzden ana butonlar köşelerden uzakta, ortada olmalı.""",
 ),
 dict(
- slide=8, en_title="Where users look on a page", tr_title="Kullanıcılar sayfada nereye bakıyor",
+ slide=8, en_title="Where users look on a web page", tr_title="Kullanıcılar bir web sayfasında nereye bakıyor",
  tip="%57'lik büyük çubuğu göster. 'Computer screens' derken yavaşla, bu önemli bir not.",
  en="""Finally, where do people look? In 2018, the Nielsen Norman Group followed people's eyes while they read web pages. People spent fifty-seven percent of their time on the first screen, and only seventeen percent on the second.
 
-This study used computer screens. A phone screen is even smaller, so the most important information should be at the top.""",
+This study used computer screens. A phone screen is even smaller, so we think the most important information should be at the top.""",
  tr="""Son olarak, insanlar nereye bakıyor? 2018'de Nielsen Norman Group, insanlar web sayfalarını okurken gözlerini takip etti. İnsanlar zamanlarının yüzde elli yedisini ilk ekranda, sadece yüzde on yedisini ikinci ekranda geçirdi.
 
-Bu çalışmada bilgisayar ekranları kullanıldı. Telefon ekranı daha da küçük, bu yüzden en önemli bilgi en üstte olmalı.""",
+Bu çalışmada bilgisayar ekranları kullanıldı. Telefon ekranı daha da küçük, bu yüzden bizce en önemli bilgi en üstte olmalı.""",
 ),
 dict(
  slide=9, en_title="Questions", tr_title="Sorular",

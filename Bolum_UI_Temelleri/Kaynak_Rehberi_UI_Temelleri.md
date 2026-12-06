@@ -5,7 +5,7 @@ Bu dosya ayrı (bağımsız) bölümün kaynak rehberidir: What is UI, sadelik v
 Tüm slayt metinleri kaynaklardan kendi cümlelerimizle yazıldı. Köşeli parantezdeki numaralar ([1], [2] …) References slaytındaki numaralardır.
 Her slaytın sağındaki görselin altında da kaynağı yazıyor ("Data: …" / "Source: …"). Grafikler ve ısı haritası kaynaktaki sayılarla bizim tarafımızdan çizildi; kaynakların kendi resimleri kopyalanmadı.
 
-Konuşma süresi: 491 kelime ≈ 4.1 dk (~120 kelime/dk).
+Konuşma süresi: 488 kelime ≈ 4.1 dk (~120 kelime/dk).
 
 ## Slayt slayt kaynaklar
 
@@ -28,8 +28,8 @@ Tanım NIST'in (ABD Ulusal Standartlar ve Teknoloji Enstitüsü) çevrimiçi sö
 
 **Konuşma metni (İngilizce):**
 
-> The National Institute of Standards and Technology, or NIST, is a standards institute in the United States. NIST says that a user interface is the way people interact with a system. On a phone, the screen is the physical part. The menus and icons on the screen are the logical part.
-> UI is not the same as UX. UX means user experience. It is the whole experience with a product, and the UI is only one part of it.
+> The National Institute of Standards and Technology, or NIST, is a standards institute in the United States. NIST says that a user interface is the physical or logical way people interact with a system. On a phone, the screen is the physical part. The menus and icons on the screen are the logical part.
+> UX means user experience. It is the whole experience with a product, and the UI is only one part of it.
 
 ### Slayt 4 – Cognitive load and our small memory
 
@@ -70,13 +70,13 @@ Bilişsel yük tanımı Nielsen Norman Group yazısından [2]. Yazı iki tür y�
 
 **Slayttaki maddeler:**
 
-- People judge how busy a screen looks in less than a second, and they like simple, familiar layouts most [5].
+- People judge how busy a website looks in less than a tenth of a second, and they like simple, familiar layouts most [5].
 - More choices make decisions slower (Hick's Law) [6].
 - A good app uses layouts people know and remembers things for the user [2].
 
 **Konuşma metni (İngilizce):**
 
-> So how can we make the work easier? We can show less. In 2012, researchers from Google and the University of Basel showed websites to people very quickly. People decided in less than a second if a page looked busy, and they liked simple pages the most.
+> So how can we make the work easier? We can show less. In 2012, researchers from Google and the University of Basel showed websites to people very quickly. People decided in less than a tenth of a second if a page looked busy, and they liked simple and familiar pages the most.
 > Hick's Law tells us that more choices make us slower. Look at the two screens. The first one has nine buttons, and we don't know where to start. The second one has one big button, so the next step is easy to see.
 
 ### Slayt 6 – Visual hierarchy guides the eye
@@ -105,49 +105,49 @@ Görsel hiyerarşi tanımı, üç araç (renk ve kontrast, boyut, gruplama), 'en
 
 Kullanıcının en rahat ve en isabetli dokunduğu yer ekranın ORTASI; en az isabetli olduğu yerler KÖŞELER ve üst/alt kenarlar. %49 tek el bilgisi Hoober'ın 2013 gözleminden [8]: 1.333 gözlem, ekrana dokunan 780 kişi. 'Ortaya bakmayı ve dokunmayı tercih ediyorlar' cümlesi Hoober 2017 1. bölümde [9]. 7 mm (orta) ve 12 mm (köşe) değerleri Hoober 2017 3. bölümde [10]. 'Üst ve alt kenarlar yanlardan çok daha kötü' ifadesi Hoober'ın 2013 Kasım yazısında [11]. 120 milyon dokunuş Henze ve arkadaşlarının 2011 çalışmasından [12]: bir telefon oyunuyla 91.731 kurulumdan 120.626.225 dokunuş toplandı. Isı haritasını bu sayılarla biz çizdik. Yan kenarlar için kaynak kesin bir mm değeri vermiyor, bu yüzden oraya sayı yazmadık.
 
-**Görselin altındaki kaynak satırı:** Data: Hoober, UXmatters, 2017 [10] and 2013 [11]; Henze et al., 2011 [12]. Heat map drawn by us from these values.
+**Görselin altındaki kaynak satırı:** Data: Hoober, UXmatters, 2013 [11] and 2017 [10]; Henze et al., 2011 [12]. Schematic zones drawn by us from these values, not a measured heat map.
 
 **Kaynak detayı:**
 
-- [8] Hoober (2013): 1,333 observations; of 780 people touching the screen, 49 % one-handed, 36 % cradled, 15 % two-handed.
+- [8] Hoober (2013): 1,333 observations; of 780 people touching the screen, 49 % one-handed, 36 % cradled, 15 % two-handed.
 - [9] Hoober (2017, part 1): 'They prefer to view and touch the center of the screen.'
-- [10] Hoober (2017, part 3): accuracy varies from 7 mm at the centre to 12 mm at the corners; main actions in the 'middle half to two-thirds of the screen'; secondary actions along the top and bottom edges.
-- [11] Hoober (2013b): 'the top and bottom edges are much worse than the sides'.
+- [10] Hoober (2017, part 3): accuracy varies from 7 mm at the centre to 12 mm at the corners; carrying a bag in one hand can make far-corner accuracy 'over 30mm'; main actions in the 'middle half to two-thirds of the screen'; secondary actions along the top and bottom edges.
+- [11] Hoober (2013b): 'the top and bottom edges are much worse than the sides'; spacing between elements at the top and bottom edges 'should be 10–12 mm'.
 - [12] Henze, Rukzio and Boll (2011): 91,731 installations, 120,626,225 touch events; error rates for different target sizes and screen locations.
-- Heat-map drawing: our own visualisation of the values above.
+- Zone drawing: our own schematic of the values above, not a measured heat map.
 
 **Slayttaki maddeler:**
 
-- Almost half of people (49 %) use their phone with one hand [8].
+- Almost half of the people who touched their screen (49 %) used one hand [8].
 - People prefer the centre of the screen [9], where a 7 millimetre (mm) button is enough, while corners need about 12 mm [10].
-- The top and bottom edges are harder to tap than the sides [11], so main buttons belong in the middle.
+- The top and bottom edges are harder to tap than the sides [11], and error rates change with screen position [12]. So main buttons belong in the middle.
 
 **Konuşma metni (İngilizce):**
 
-> But where do people really tap? Steven Hoober watched more than one thousand three hundred people using their phones. Almost half of them used only one hand.
-> Look at the map of the screen. People like the centre most, and they tap most correctly there. In the centre, a button of seven millimetres is enough, but in the corners it needs about twelve. A study of over one hundred and twenty million taps also shows more mistakes near the edges. So the main buttons should be in the middle.
+> Now, where do people really tap? Steven Hoober made more than one thousand three hundred observations of people using their phones. Almost half of the people who touched the screen used only one hand.
+> Look at the map of the screen. People like the centre most, and they tap most accurately there. In the centre, a button of seven millimetres is enough, but in the corners it needs about twelve. So the main buttons should be in the middle, away from the corners.
 
-### Slayt 8 – Where users look on a page
+### Slayt 8 – Where users look on a web page
 
 %57, %17 ve %81 değerleri Nielsen Norman Group'un 2018 göz izleme (eye-tracking) çalışmasından [13]; 2010'daki değer %80. Grafikteki 'Rest of page' çubuğu %26 = 100 − 57 − 17. Önemli: çalışma masaüstü ekranlarla yapıldı. Telefona uyarlamayı biz yapıyoruz; hoca sorarsa bunu açıkça söyleyin.
 
-**Görselin altındaki kaynak satırı:** Data: Fessenden, Nielsen Norman Group, 2018 (eye-tracking study) [13].
+**Görselin altındaki kaynak satırı:** Data: Fessenden, Nielsen Norman Group, 2018 [13], eye-tracking study on desktop screens (1920×1080). The phone conclusion is our interpretation.
 
 **Kaynak detayı:**
 
-- [13] Fessenden (NN/g, 2018): 57 % of page-viewing time above the fold; second screenful 17 %; 81 % in the first three screenfuls; 2010: 80 % above the fold. The study used 1920×1080 desktop screens.
+- [13] Fessenden (NN/g, 2018): 57 % of page-viewing time above the fold; second screenful 17 %; 81 % in the first three screenfuls; 2010: 80 % above the fold. The study used 1920×1080 desktop screens.
 - The phone conclusion is our own interpretation.
 
 **Slayttaki maddeler:**
 
-- In a 2018 eye-tracking study, people spent 57 % of their time on the first screen and only 17 % on the second [13].
+- In a 2018 eye-tracking study, people spent 57 % of their time on the first screen and only 17 % on the second [13].
 - People scroll more than in 2010, but the top still gets the most attention [13].
-- A phone screen is even smaller, so the most important content should be at the top.
+- The study used desktop screens. A phone screen is smaller, so we think the most important content should be at the top.
 
 **Konuşma metni (İngilizce):**
 
 > Finally, where do people look? In 2018, the Nielsen Norman Group followed people's eyes while they read web pages. People spent fifty-seven percent of their time on the first screen, and only seventeen percent on the second.
-> This study used computer screens. A phone screen is even smaller, so the most important information should be at the top.
+> This study used computer screens. A phone screen is even smaller, so we think the most important information should be at the top.
 
 ## Olası sorular ve cevaplar
 
@@ -168,14 +168,14 @@ Kullanıcının en rahat ve en isabetli dokunduğu yer ekranın ORTASI; en az is
 
 1. [1] National Institute of Standards and Technology (NIST), "User interface (UI)," Computer Security Resource Center (CSRC) Glossary (source: NIST Special Publication (SP) 800-152). Accessed: Nov. 28, 2026. [Online]. Available: https://csrc.nist.gov/glossary/term/ui
 2. [2] K. Whitenton, "Minimize cognitive load to maximize usability," Nielsen Norman Group, Dec. 22, 2013. Accessed: Nov. 28, 2026. [Online]. Available: https://www.nngroup.com/articles/minimize-cognitive-load/
-3. [3] G. A. Miller, "The magical number seven, plus or minus two: Some limits on our capacity for processing information," Psychol. Rev., vol. 63, no. 2, pp. 81–97, 1956.
+3. [3] G. A. Miller, "The magical number seven, plus or minus two: Some limits on our capacity for processing information," Psychol. Rev., vol. 63, no. 2, pp. 81–97, 1956, doi: 10.1037/h0043158.
 4. [4] N. Cowan, "The magical number 4 in short-term memory: A reconsideration of mental storage capacity," Behav. Brain Sci., vol. 24, no. 1, pp. 87–114, 2001, doi: 10.1017/S0140525X01003922.
-5. [5] A. N. Tuch, E. E. Presslaber, M. Stöcklin, K. Opwis, and J. A. Bargas-Avila, "The role of visual complexity and prototypicality regarding first impression of websites: Working towards understanding aesthetic judgments," Int. J. Human-Comput. Stud., vol. 70, no. 11, pp. 794–811, 2012.
-6. [6] W. E. Hick, "On the rate of gain of information," Quart. J. Exp. Psychol., vol. 4, no. 1, pp. 11–26, 1952.
+5. [5] A. N. Tuch, E. E. Presslaber, M. Stöcklin, K. Opwis, and J. A. Bargas-Avila, "The role of visual complexity and prototypicality regarding first impression of websites: Working towards understanding aesthetic judgments," Int. J. Human-Comput. Stud., vol. 70, no. 11, pp. 794–811, 2012, doi: 10.1016/j.ijhcs.2012.06.003.
+6. [6] W. E. Hick, "On the rate of gain of information," Quart. J. Exp. Psychol., vol. 4, no. 1, pp. 11–26, 1952, doi: 10.1080/17470215208416600.
 7. [7] K. Gordon, "Visual hierarchy in UX: Definition," Nielsen Norman Group, Jan. 17, 2021. Accessed: Nov. 28, 2026. [Online]. Available: https://www.nngroup.com/articles/visual-hierarchy-ux-definition/
 8. [8] S. Hoober, "How do users really hold mobile devices?," UXmatters, Feb. 18, 2013. Accessed: Nov. 28, 2026. [Online]. Available: https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php
 9. [9] S. Hoober, "Design for fingers, touch, and people, part 1," UXmatters, Mar. 6, 2017. Accessed: Nov. 28, 2026. [Online]. Available: https://www.uxmatters.com/mt/archives/2017/03/design-for-fingers-touch-and-people-part-1.php
 10. [10] S. Hoober, "Design for fingers, touch, and people, part 3," UXmatters, Jul. 10, 2017. Accessed: Nov. 28, 2026. [Online]. Available: https://www.uxmatters.com/mt/archives/2017/07/design-for-fingers-touch-and-people-part-3.php
 11. [11] S. Hoober, "Design for fingers and thumbs instead of touch," UXmatters, Nov. 11, 2013. Accessed: Nov. 28, 2026. [Online]. Available: https://www.uxmatters.com/mt/archives/2013/11/design-for-fingers-and-thumbs-instead-of-touch.php
-12. [12] N. Henze, E. Rukzio, and S. Boll, "100,000,000 taps: Analysis and improvement of touch performance in the large," in Proc. 13th Int. Conf. Human-Comput. Interact. Mobile Devices Services (MobileHCI '11), Stockholm, Sweden, 2011, pp. 133–142.
+12. [12] N. Henze, E. Rukzio, and S. Boll, "100,000,000 taps: Analysis and improvement of touch performance in the large," in Proc. 13th Int. Conf. Human-Comput. Interact. Mobile Devices Services (MobileHCI '11), Stockholm, Sweden, 2011, pp. 133–142, doi: 10.1145/2037373.2037395.
 13. [13] T. Fessenden, "Scrolling and attention," Nielsen Norman Group, Apr. 15, 2018. Accessed: Nov. 28, 2026. [Online]. Available: https://www.nngroup.com/articles/scrolling-and-attention/
