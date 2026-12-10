@@ -9,84 +9,91 @@ build_speech_doc.py (Konusma_Metni.docx) and the coach site (../index.html).
 SPEECH = [
 dict(
  slide=1, en_title="Cover", tr_title="Kapak",
- tip="Gülümse, sınıfa bak ve adını söyle. Acele etme.",
- en="""Hello everyone. My name is [Your Name]. My part is about the basics of user interface design.""",
- tr="""Herkese merhaba. Benim adım [Adın]. Benim bölümüm kullanıcı arayüzü tasarımının temelleri hakkında.""",
+ tip="Gülümse, sınıfa bak, konuyu ve adını söyle. Acele etme.",
+ en="""Hello everyone. Our topic today is user interface design principles for mobile applications. My name is Mustafa Emir Çil, and I will start with the basics.""",
+ tr="""Herkese merhaba. Bugünkü konumuz mobil uygulamalar için kullanıcı arayüzü tasarım ilkeleri. Benim adım Mustafa Emir Çil ve temellerden başlayacağım.""",
 ),
 dict(
  slide=2, en_title="Outline of this part", tr_title="Bu bölümün planı",
- tip="Bu slaytta kısa kal. Sadece üç konuyu say.",
- en="""I have three topics. What a user interface, or UI, is, why simple screens are easier to use, and how a screen guides our eyes and fingers.""",
- tr="""Üç konum var. Kullanıcı arayüzünün, yani UI'ın ne olduğu, sade ekranların neden daha kolay kullanıldığı ve bir ekranın gözümüzü ve parmağımızı nasıl yönlendirdiği.""",
+ tip="Bu slaytta kısa kal. Üç konuyu sayarken parmağınla 1, 2, 3 say.",
+ en="""My part has three steps. First, what a user interface, or UI, is. Second, why simple screens are easier to use. And third, how a good screen guides our eyes and our fingers.""",
+ tr="""Benim bölümüm üç adımdan oluşuyor. Birincisi, kullanıcı arayüzünün, yani UI'ın ne olduğu. İkincisi, sade ekranların neden daha kolay kullanıldığı. Üçüncüsü, iyi bir ekranın gözümüzü ve parmaklarımızı nasıl yönlendirdiği.""",
 ),
 dict(
  slide=3, en_title="What is a user interface?", tr_title="Kullanıcı arayüzü nedir?",
- tip="'Physical' derken diyagramdaki telefona, 'logical' derken ekrandaki menülere işaret et.",
- en="""The National Institute of Standards and Technology, or NIST, is a standards institute in the United States. NIST says that a user interface is the way people interact with a system. On a phone, the screen is the physical part. The menus and icons on the screen are the logical part.
+ tip="Önce ortadaki mor 'User interface' kutusunu göster. UX'i anlatırken sağ alttaki iç içe dairelere işaret et.",
+ en="""So, what is a user interface? A standard definition is short: it is the physical or logical way people interact with a system. On a phone, the physical part is the screen we touch. The logical part is what we see on it: the menus, icons and buttons.
 
-UI is not the same as UX. UX means user experience. It is the whole experience with a product, and the UI is only one part of it.""",
- tr="""ABD Ulusal Standartlar ve Teknoloji Enstitüsü, yani NIST, Amerika'da bir standart kurumudur. NIST'e göre kullanıcı arayüzü, insanların bir sistemle etkileşim kurma yoludur. Bir telefonda ekran fiziksel kısımdır. Ekrandaki menüler ve ikonlar ise mantıksal kısımdır.
+UX means user experience. It is the whole experience with a product, and the UI is the part of it that we see and touch.""",
+ tr="""Peki, kullanıcı arayüzü nedir? Standart bir tanım kısa: insanların bir sistemle etkileşim kurduğu fiziksel veya mantıksal yoldur. Bir telefonda fiziksel kısım, dokunduğumuz ekrandır. Mantıksal kısım ise üzerinde gördüklerimizdir: menüler, ikonlar ve butonlar.
 
-UI ile UX aynı şey değildir. UX, kullanıcı deneyimi demektir. Bir ürünle yaşanan deneyimin tamamıdır ve UI bunun sadece bir parçasıdır.""",
+UX, kullanıcı deneyimi demektir. Bir ürünle yaşanan deneyimin tamamıdır; UI ise bunun gördüğümüz ve dokunduğumuz parçasıdır.""",
 ),
 dict(
  slide=4, en_title="Cognitive load and our small memory", tr_title="Bilişsel yük ve küçük hafızamız",
- tip="Telefon numarası örneğinde grafiğin altındaki iki numarayı göster.",
- en="""Now, cognitive load. This means how hard our brain works when we use an app. The task itself needs some work, but a confusing screen adds extra work, and designers can remove it.
+ tip="Önce 7 ve 4 daireyi, sonra alttaki iki telefon numarasını göster.",
+ en="""Now, why do simple screens matter? The answer is cognitive load: how hard our brain works when we use an app. A confusing screen adds extra work, and good design can remove it.
 
-Our short-term memory is also small. In 1956, Miller said we can keep about seven things in mind. In 2001, Cowan said the real number is closer to four. Look at the phone number on the slide. Eleven digits in a row are hard to remember, but four small groups are easy.""",
- tr="""Şimdi bilişsel yük. Bu, bir uygulamayı kullanırken beynimizin ne kadar çalıştığı demektir. Görevin kendisi biraz çaba ister, ama karışık bir ekran fazladan iş ekler ve tasarımcılar bunu kaldırabilir.
+Our short-term memory is also small. We can keep only about four to seven things in mind at once. Look at the phone number on the slide. Eleven digits in a row are hard to remember, but four small groups are easy. Good apps do the same: they show information in small groups.""",
+ tr="""Peki sade ekranlar neden önemli? Cevap bilişsel yük: bir uygulamayı kullanırken beynimizin ne kadar çalıştığı. Karışık bir ekran fazladan iş ekler ve iyi bir tasarım bunu kaldırabilir.
 
-Kısa süreli hafızamız da küçüktür. 1956'da Miller, aklımızda yaklaşık yedi şey tutabildiğimizi söyledi. 2001'de Cowan gerçek sayının dörde daha yakın olduğunu söyledi. Slayttaki telefon numarasına bakın. Art arda on bir rakamı hatırlamak zordur, ama dört küçük grubu hatırlamak kolaydır.""",
+Kısa süreli hafızamız da küçüktür. Aynı anda aklımızda yalnızca yaklaşık dört ile yedi şey tutabiliriz. Slayttaki telefon numarasına bakın. Art arda on bir rakamı hatırlamak zordur, ama dört küçük grubu hatırlamak kolaydır. İyi uygulamalar da aynısını yapar: bilgiyi küçük gruplar hâlinde gösterir.""",
 ),
 dict(
  slide=5, en_title="Simple screens are faster to use", tr_title="Sade ekranlar daha hızlı kullanılır",
  tip="'Look at the two screens' derken önce soldaki kalabalık ekranı, sonra sağdaki sade ekranı göster.",
- en="""So how can we make the work easier? We can show less. In 2012, researchers from Google and the University of Basel showed websites to people very quickly. People decided in less than a second if a page looked busy, and they liked simple pages the most.
+ en="""So, we should show less. In one study, people judged a website in less than a tenth of a second, and they liked simple, familiar pages the most.
 
-Hick's Law tells us that more choices make us slower. Look at the two screens. The first one has nine buttons, and we don't know where to start. The second one has one big button, so the next step is easy to see.""",
- tr="""Peki işi nasıl kolaylaştırabiliriz? Daha az şey gösterebiliriz. 2012'de Google ve Basel Üniversitesi'nden araştırmacılar insanlara web sitelerini çok kısa süre gösterdi. İnsanlar bir sayfanın kalabalık görünüp görünmediğine bir saniyeden kısa sürede karar verdi ve en çok sade sayfaları beğendi.
+Hick's Law tells us why: more choices make us slower. Look at the two screens. The first one has nine buttons, and we don't know where to start. The second one has one big button, so the next step is easy to see.""",
+ tr="""Yani daha az göstermeliyiz. Bir çalışmada insanlar bir web sitesini saniyenin onda birinden kısa sürede değerlendirdi ve en çok sade, tanıdık sayfaları beğendi.
 
-Hick Yasası bize seçenekler arttıkça yavaşladığımızı söyler. İki ekrana bakın. Birincisinde dokuz buton var ve nereden başlayacağımızı bilmiyoruz. İkincisinde tek bir büyük buton var, bu yüzden bir sonraki adım kolayca görülüyor.""",
+Hick Yasası bunun nedenini söyler: seçenekler arttıkça yavaşlarız. İki ekrana bakın. Birincisinde dokuz buton var ve nereden başlayacağımızı bilmiyoruz. İkincisinde tek bir büyük buton var, bu yüzden bir sonraki adım kolayca görülüyor.""",
 ),
 dict(
  slide=6, en_title="Visual hierarchy guides the eye", tr_title="Görsel hiyerarşi gözü yönlendirir",
  tip="Telefondaki 1, 2, 3 numaralarını sırayla göster. Göz kısma testini sınıfla birlikte yap.",
- en="""My next topic is visual hierarchy. This is the order in which our eyes read a screen. Kelley Gordon from the Nielsen Norman Group gives three simple rules. We see strong contrast first. Big things look more important. And things that are close together look like one group.
+ en="""A simple screen is a good start, but we also need to guide the eye. This is visual hierarchy: the order in which we read a screen. It has three rules. Big things look more important. Strong contrast catches our eye. And things that are close together look like one group.
 
-On this screen, we read the big title first, then we see the blue button, and the small details come last. Here is an easy test. Close your eyes a little. The things you can still see are the most important ones.""",
- tr="""Sıradaki konum görsel hiyerarşi. Bu, gözümüzün bir ekranı okuduğu sıradır. Nielsen Norman Group'tan Kelley Gordon üç basit kural veriyor. Önce güçlü kontrastı görürüz. Büyük şeyler daha önemli görünür. Birbirine yakın şeyler de tek bir grup gibi görünür.
+On this screen, we read the big title first, then we see the purple button, and the small details come last. Try this test: close your eyes a little. The things you can still see are the most important ones.""",
+ tr="""Sade bir ekran iyi bir başlangıç, ama gözü yönlendirmemiz de gerekir. Bu görsel hiyerarşidir: bir ekranı okuduğumuz sıra. Üç kuralı var. Büyük şeyler daha önemli görünür. Güçlü kontrast gözümüzü çeker. Birbirine yakın şeyler de tek bir grup gibi görünür.
 
-Bu ekranda önce büyük başlığı okuyoruz, sonra mavi butonu görüyoruz ve küçük detaylar en sona kalıyor. Kolay bir test var. Gözlerinizi biraz kısın. Hâlâ görebildiğiniz şeyler en önemli olanlardır.""",
+Bu ekranda önce büyük başlığı okuyoruz, sonra mor butonu görüyoruz ve küçük detaylar en sona kalıyor. Şu testi deneyin: gözlerinizi biraz kısın. Hâlâ görebildiğiniz şeyler en önemli olanlardır.""",
 ),
 dict(
  slide=7, en_title="Where users tap best and worst", tr_title="Kullanıcılar en iyi ve en kötü nereye dokunuyor",
  tip="Isı haritasında önce yeşil ortayı, sonra kırmızı köşeleri göster.",
- en="""But where do people really tap? Steven Hoober watched more than one thousand three hundred people using their phones. Almost half of them used only one hand.
+ en="""That was the eye. But on a phone, we also use our fingers, so where do people really tap? Almost half of people use their phone with only one hand.
 
-Look at the map of the screen. People like the centre most, and they tap most correctly there. In the centre, a button of seven millimetres is enough, but in the corners it needs about twelve. A study of over one hundred and twenty million taps also shows more mistakes near the edges. So the main buttons should be in the middle.""",
- tr="""Peki insanlar gerçekte nereye dokunuyor? Steven Hoober bin üç yüzden fazla insanı telefonlarını kullanırken gözlemledi. Bunların neredeyse yarısı tek elini kullanıyordu.
+On this map, the centre is where people tap most accurately. In the centre, a button of about seven millimetres is enough, but in the corners a button needs about twelve millimetres. So the main buttons should be in the middle, away from the corners.""",
+ tr="""Bu gözdü. Ama telefonda parmaklarımızı da kullanırız; peki insanlar gerçekte nereye dokunuyor? İnsanların neredeyse yarısı telefonunu tek elle kullanıyor.
 
-Ekranın haritasına bakın. İnsanlar en çok ortayı seviyor ve en doğru dokunuşları da orada yapıyor. Ortada yedi milimetrelik bir buton yeterli, ama köşelerde yaklaşık on iki milimetre gerekiyor. Yüz yirmi milyondan fazla dokunuşu inceleyen bir çalışma da kenarlarda daha çok hata yapıldığını gösteriyor. Bu yüzden ana butonlar ortada olmalı.""",
+Bu haritada en isabetli dokunuşların yapıldığı yer orta. Ortada yaklaşık yedi milimetrelik bir buton yeterli, ama köşelerde yaklaşık on iki milimetre gerekiyor. Bu yüzden ana butonlar köşelerden uzakta, ortada olmalı.""",
 ),
 dict(
- slide=8, en_title="Where users look on a page", tr_title="Kullanıcılar sayfada nereye bakıyor",
- tip="%57'lik büyük çubuğu göster. 'Computer screens' derken yavaşla, bu önemli bir not.",
- en="""Finally, where do people look? In 2018, the Nielsen Norman Group followed people's eyes while they read web pages. People spent fifty-seven percent of their time on the first screen, and only seventeen percent on the second.
+ slide=8, en_title="Where users look on a web page", tr_title="Kullanıcılar bir web sayfasında nereye bakıyor",
+ tip="Halkanın %57'lik mor kısmını göster. 'Even more important for mobile apps' derken yavaşla: bu, araştırmayı bizim konumuza bağlayan cümle.",
+ en="""We know where people tap. Finally, where do they look? One eye-tracking study looked at web pages. People spent fifty-seven percent of their time on the first screen, before they scrolled. The second screen got only seventeen percent.
 
-This study used computer screens. A phone screen is even smaller, so the most important information should be at the top.""",
- tr="""Son olarak, insanlar nereye bakıyor? 2018'de Nielsen Norman Group, insanlar web sayfalarını okurken gözlerini takip etti. İnsanlar zamanlarının yüzde elli yedisini ilk ekranda, sadece yüzde on yedisini ikinci ekranda geçirdi.
+That study used computer screens, but we think the lesson is even more important for mobile apps. A phone screen is much smaller, so the most important information should be near the top, where people see it without scrolling.""",
+ tr="""İnsanların nereye dokunduğunu biliyoruz. Son olarak, nereye bakıyorlar? Bir göz takibi çalışması web sayfalarını inceledi. İnsanlar zamanlarının yüzde elli yedisini ilk ekranda, yani kaydırmadan önce geçirdi. İkinci ekrana sadece yüzde on yedi kaldı.
 
-Bu çalışmada bilgisayar ekranları kullanıldı. Telefon ekranı daha da küçük, bu yüzden en önemli bilgi en üstte olmalı.""",
+O çalışma bilgisayar ekranlarıyla yapıldı, ama bizce bu ders mobil uygulamalar için daha da önemli. Telefon ekranı çok daha küçük, bu yüzden en önemli bilgi, insanların kaydırmadan gördüğü üst kısma yakın olmalı.""",
 ),
 dict(
  slide=9, en_title="Questions", tr_title="Sorular",
- tip="Teşekkür et ve bekle. Soru gelmezse 'UI ile UX farkı' sorusunu kendin hatırlatabilirsin.",
- en="""So, keep the screen simple, guide the eye, and put important things where people look and tap. Thank you for listening. Do you have any questions?""",
- tr="""Yani ekranı sade tutun, gözü yönlendirin ve önemli şeyleri insanların baktığı ve dokunduğu yere koyun. Dinlediğiniz için teşekkürler. Sorunuz var mı?""",
+ tip="Üç fikri söylerken slayttaki 1, 2, 3 kutularını göster. Teşekkür et ve bekle. Soru gelmezse 'UI ile UX farkı' sorusunu kendin hatırlatabilirsin.",
+ en="""To sum up my part: keep the screen simple, guide the eye, and put important things where people look and tap. Thank you for listening. I am happy to answer your questions.""",
+ tr="""Bölümümü özetlersem: ekranı sade tutun, gözü yönlendirin ve önemli şeyleri insanların baktığı ve dokunduğu yere koyun. Dinlediğiniz için teşekkürler. Sorularınızı memnuniyetle yanıtlarım.""",
 ),
 ]
 
+# Part 1 of the team talk ends with a handover instead of questions (used by export_to_site.py).
+HANDOVER = dict(
+ en_title="Closing and handover", tr_title="Kapanış ve söz devri",
+ tip="Üç fikri özetle, sonra 2. konuşmacıya dön ve elinle göster. Sorular 3. part'tan sonra alınacak.",
+ en="""To sum up my part: keep the screen simple, guide the eye, and put important things where people look and tap. Thank you. Now [Name 2] will continue by talking about information presentation.""",
+ tr="""Bölümümü özetlersem: ekranı sade tutun, gözü yönlendirin ve önemli şeyleri insanların baktığı ve dokunduğu yere koyun. Teşekkürler. Şimdi [Name 2], bilgi sunumundan bahsederek devam edecek."""
+)
 
 def words(lang="en"):
     import re

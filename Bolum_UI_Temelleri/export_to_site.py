@@ -18,8 +18,8 @@ import ui_basics_content_tr as TR
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "index.html")
 
 # ---------------------------------------------------------------- data
-slide_en = {1: [EN.TITLE], 2: [t for _, t in EN.OUTLINE], 9: ["Thank you for listening!", "Do you have any questions?"]}
-slide_tr = {1: [TR.TITLE], 2: [t for _, t in TR.OUTLINE], 9: ["Dinlediğiniz için teşekkürler!", "Sorunuz var mı?"]}
+slide_en = {1: [EN.TITLE], 2: [t for _, t in EN.OUTLINE], 9: ["Keep the screen simple", "Guide the eye", "Put key things where people look and tap", "Thank you for listening!", "Do you have any questions?"]}
+slide_tr = {1: [TR.TITLE], 2: [t for _, t in TR.OUTLINE], 9: ["Ekranı sade tut", "Gözü yönlendir", "Önemli şeyleri bakılan ve dokunulan yere koy", "Dinlediğiniz için teşekkürler!", "Sorunuz var mı?"]}
 for i, (e, t) in enumerate(zip(EN.SLIDES, TR.SLIDES), 3):
     slide_en[i] = [b for _, b in e["bullets"]]
     slide_tr[i] = [b for _, b in t["bullets"]]
@@ -30,15 +30,10 @@ qa = [[q, a] for q, a in EN.QA]
 # In the team talk this is Part 1: use the Home-tab name and hand over to speaker 2
 # at the end (questions come after Part 3). The .pptx keeps its own Questions slide.
 for d in data:
-    d["en"] = d["en"].replace("[Your Name]", "[Name 1]")
-    d["tr"] = d["tr"].replace("[Adın]", "[Name 1]")
-data[-1].update(
-    et="Closing and handover", tt="Kapanış ve söz devri",
-    tip="Teşekkür et ve 2. konuşmacıya dön. Sorular 3. part'tan sonra alınacak.",
-    en="So, keep the screen simple, guide the eye, and put important things where people look and tap. "
-       "Thank you for listening. Now [Name 2] will continue.",
-    tr="Yani ekranı sade tutun, gözü yönlendirin ve önemli şeyleri insanların baktığı ve dokunduğu yere koyun. "
-       "Dinlediğiniz için teşekkürler. Şimdi [Name 2] devam edecek.")
+    d["en"] = d["en"].replace("Mustafa Emir Çil", "[Name 1]")
+    d["tr"] = d["tr"].replace("Mustafa Emir Çil", "[Name 1]")
+H = SP.HANDOVER
+data[-1].update(et=H["en_title"], tt=H["tr_title"], tip=H["tip"], en=H["en"], tr=H["tr"])
 
 # ---------------------------------------------------------------- blocks
 NAV = '  <button data-tab="ui">🧩 Part 1 · Slides</button>\n'
@@ -70,7 +65,7 @@ UI_QA.forEach(x => QA.push(x));
 TITLES["1"] = "What is UI? Simplicity, Cognitive Load & Visual Hierarchy";
 KEYS["1"] = UI_PART.filter(s => s.n>=3 && s.n<=8).map(s => s.et + ': ' + s.se.join(' '));
 SCRIPTS[1] = UI_PART.map(s => s.en).join('\n\n');
-(() => { const st = LS.get('scripts', {}); if (st[1] != null && /Adipat|framework/.test(st[1])) { delete st[1]; LS.set('scripts', st); } })();
+(() => { const st = LS.get('scripts', {}); if (st[1] != null && /Adipat|framework|Steven Hoober|Miller said|This study used computer screens/.test(st[1])) { delete st[1]; LS.set('scripts', st); } })();
 let uiLang = LS.get('uiLang', 'both');
 function uiAllText(){ return subst(UI_PART.map(s => s.en).join('\n\n')); }
 function renderUI(){

@@ -19,8 +19,8 @@ import sys
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
-from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION, XL_LABEL_POSITION
-from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.chart import XL_CHART_TYPE
+from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.util import Inches, Pt
 
@@ -32,6 +32,8 @@ else:
     import ui_basics_content as C
 LABELS = getattr(C, "LABELS", {})
 import speech_script as SP
+import ui_basics_content as _EN
+NUM = {k: i for i, k in enumerate(_EN.ORDER, 1)}  # citation numbers for text drawn inside visuals
 
 
 def L(t):
@@ -53,8 +55,14 @@ GREY = RGBColor(0x5F, 0x67, 0x73)
 LINE = RGBColor(0xC4, 0xCB, 0xD6)
 DARK = RGBColor(0x1F, 0x24, 0x2E)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
+# Part 1 colour of the team deck
+ACCENT = RGBColor(0x6B, 0x4F, 0xC8)
+ACCENT2 = RGBColor(0xB3, 0xA4, 0xE6)
+TINT = RGBColor(0xEF, 0xEB, 0xFA)
+MUTED = RGBColor(0xD9, 0xDD, 0xE5)
+PRESENTER = "Mustafa Emir Çil"
 # heat-map scale (always printed together with a text label, never colour alone)
-HOT_GOOD = RGBColor(0x2E, 0x8B, 0x57)
+HOT_GOOD = RGBColor(0x26, 0x78, 0x4A)
 HOT_OK = RGBColor(0xA8, 0xD0, 0x8D)
 HOT_WARN = RGBColor(0xF2, 0xB3, 0x3D)
 HOT_BAD = RGBColor(0xC8, 0x3E, 0x3A)
@@ -181,14 +189,11 @@ def box(slide, x, y, w, h, fill=None, line=None, t="", size=14, color=DARK, bold
     return s
 
 
-def phone(slide, x, y, w, h):
-    """Draw a phone outline; return the screen rectangle (x, y, w, h)."""
-    box(slide, x, y, w, h, fill=DARK, radius=0.12)
-    m, top, bottom = 0.09, 0.32, 0.3
-    box(slide, x + w / 2 - 0.3, y + 0.12, 0.6, 0.07, fill=GREY, radius=0.5)
-    sx, sy, sw, sh = x + m, y + top, w - 2 * m, h - top - bottom
-    box(slide, sx, sy, sw, sh, fill=WHITE, shape=MSO_SHAPE.RECTANGLE)
-    return sx, sy, sw, sh
+def phone(slide, x, y, w, h, color):
+    """Outlined phone in the given colour; return the usable screen (x, y, w, h)."""
+    box(slide, x, y, w, h, fill=WHITE, line=color, radius=0.1, lw=2.25)
+    box(slide, x + w / 2 - 0.3, y + 0.12, 0.6, 0.07, fill=color, radius=0.5)
+    return x + 0.15, y + 0.32, w - 0.3, h - 0.52
 
 
 def caption(slide, t):
@@ -201,212 +206,193 @@ def style_chart(chart, size=12):
 
 
 # ---------------------------------------------------------------- visuals
+# Same visual language as the team deck: purple for Part 1, UML-style boxes,
+# outlined phones, numbered circles, a ring chart and pale cards.
+CENTER, MID = PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE
+RECT, OVAL = MSO_SHAPE.RECTANGLE, MSO_SHAPE.OVAL
+
+
+def arrow(s, x1, y1, x2, y2, color=ACCENT, w=1.75, head=True):
+    c = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x1), Inches(y1), Inches(x2), Inches(y2))
+    c.line.color.rgb = color
+    c.line.width = Pt(w)
+    if head:
+        ln = c.line._get_or_add_ln()
+        ln.append(ln.makeelement("{http://schemas.openxmlformats.org/drawingml/2006/main}tailEnd", {"type": "triangle"}))
+
+
+def circle(s, x, y, d, t="", fill=ACCENT, line=None, size=14, color=WHITE):
+    return box(s, x, y, d, d, fill=fill, line=line, t=t, size=size, color=color, bold=True, shape=OVAL, lw=1.5)
+
+
 def ui_diagram(s):
-    text(s, VX, VY, VW, 0.4, L("The UI sits between the user and the system"), 14, NAVY, bold=True, align=PP_ALIGN.CENTER)
-    box(s, 7.0, 3.05, 1.25, 1.25, fill=SOFT, line=NAVY, t=L("User"), size=16, color=NAVY, bold=True, shape=MSO_SHAPE.OVAL)
-    sx, sy, sw, sh = phone(s, 8.85, 2.0, 1.85, 3.45)
-    text(s, sx, sy + 0.05, sw, 0.35, L("User Interface"), 12, NAVY, bold=True, align=PP_ALIGN.CENTER)
-    for i, (k, v) in enumerate([(L("See"), L("screens, icons, text")), (L("Touch"), L("buttons, gestures")), (L("Hear / feel"), L("sound, vibration"))]):
-        box(s, sx + 0.08, sy + 0.5 + i * 0.85, sw - 0.16, 0.72, fill=PALE, line=LINE, t=f"{k}\n{v}", size=10, color=DARK, radius=0.15)
-    box(s, 11.3, 3.05, 1.2, 1.25, fill=NAVY, t=L("System\n(app, data)"), size=13, color=WHITE, bold=True, radius=0.15)
-    for x0 in (8.27, 10.7):
-        box(s, x0 + 0.02, 3.2, 0.56, 0.32, fill=BLUE, shape=MSO_SHAPE.RIGHT_ARROW)
-        box(s, x0 + 0.02, 3.82, 0.56, 0.32, fill=GREY, shape=MSO_SHAPE.LEFT_ARROW)
-    text(s, VX, 5.6, VW, 0.3, L("→  Input means tapping, typing or speaking"), 12, BLUE, bold=True, align=PP_ALIGN.CENTER)
-    text(s, VX, 5.9, VW, 0.3, L("←  Output is a new screen, a sound or a vibration"), 12, GREY, bold=True, align=PP_ALIGN.CENTER)
-
-
-def complexity_matrix(s):
-    for i, (big, small) in enumerate([("119", "real websites"), ("50 ms", "complexity already\naffects ratings"), ("17 ms", "still an effect\n(study 2)")]):
-        b = box(s, VX + i * 1.87, VY, 1.75, 1.15, fill=PALE, line=LINE, radius=0.1)
-        text(s, VX + i * 1.87, VY + 0.05, 1.75, 0.5, big, 22, NAVY, bold=True, align=PP_ALIGN.CENTER)
-        text(s, VX + i * 1.87, VY + 0.55, 1.75, 0.6, small, 10, GREY, align=PP_ALIGN.CENTER)
-    cx, cw, ch, y0 = 8.4, 2.02, 1.38, 3.2
-    text(s, cx, y0 - 0.42, cw, 0.4, "Low complexity", 12, NAVY, bold=True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.BOTTOM)
-    text(s, cx + cw + 0.06, y0 - 0.42, cw, 0.4, "High complexity", 12, NAVY, bold=True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.BOTTOM)
-    text(s, VX, y0, 1.35, ch, "Familiar layout\n(high prototypicality)", 11, NAVY, bold=True, anchor=MSO_ANCHOR.MIDDLE)
-    text(s, VX, y0 + ch + 0.06, 1.35, ch, "Unusual layout\n(low prototypicality)", 11, NAVY, bold=True, anchor=MSO_ANCHOR.MIDDLE)
-    box(s, cx, y0, cw, ch, fill=NAVY, t="Most appealing", size=16, color=WHITE, bold=True, shape=MSO_SHAPE.RECTANGLE)
-    for (c, r) in ((1, 0), (0, 1), (1, 1)):
-        box(s, cx + c * (cw + 0.06), y0 + r * (ch + 0.06), cw, ch, fill=PALE, line=LINE, t="Less appealing", size=13, color=GREY, shape=MSO_SHAPE.RECTANGLE)
+    """Full-width UML boxes on top; UI-inside-UX circles at the bottom right."""
+    y, h, w = 1.45, 1.95, 3.0
+    boxes = [(0.92, NAVY, "«actor»", L("User"), [L("sees"), L("touches, types, speaks"), L("listens and feels")]),
+             (5.17, ACCENT, "«boundary»", L("User interface (UI)"), [L("physical: screen, buttons"), L("logical: menus, icons, text"), L("sound and vibration")]),
+             (9.42, NAVY, "«system»", L("App and data"), [L("processes the input"), L("stores the data"), L("returns a result")])]
+    for x, col, stereo, name, items in boxes:
+        box(s, x, y, w, h, fill=WHITE, line=col, shape=RECT, lw=2)
+        box(s, x, y, w, 0.72, fill=col, shape=RECT)
+        text(s, x, y + 0.04, w, 0.27, L(stereo), 11, WHITE, italic=True, align=CENTER)
+        text(s, x, y + 0.29, w, 0.4, name, 16, WHITE, bold=True, align=CENTER)
+        text(s, x + 0.15, y + 0.82, w - 0.3, 1.1, "\n".join("+ " + i for i in items), 13, DARK)
+    for x, a, b in ((3.92, L("input"), L("output")), (8.17, L("request"), L("response"))):
+        text(s, x, y + 0.42, 1.25, 0.3, a, 12, ACCENT, bold=True, align=CENTER)
+        arrow(s, x + 0.08, y + 0.78, x + 1.17, y + 0.78)
+        arrow(s, x + 1.17, y + 1.3, x + 0.08, y + 1.3, GREY)
+        text(s, x, y + 1.34, 1.25, 0.3, b, 12, GREY, bold=True, align=CENTER)
+    box(s, 8.6, 3.75, 3.82, 2.45, fill=TINT, line=ACCENT, shape=OVAL, lw=1.5)
+    text(s, 8.9, 3.95, 3.22, 0.6, L("User experience (UX)\nthe whole experience"), 13, ACCENT, bold=True, align=CENTER)
+    box(s, 9.56, 4.75, 1.9, 1.15, fill=ACCENT, t=L("UI\none part of it"), size=13, color=WHITE, bold=True, shape=OVAL)
 
 
 def memory_chart(s):
-    text(s, VX, VY, VW, 0.4, L("How many items can we keep in mind?"), 14, NAVY, bold=True)
-    x0, unit = 8.55, 0.37
-    rows = [("Miller 1956", 7, 5, 9, L("7 ± 2 items")), ("Cowan 2001", 4, 3, 5, L("about 4 chunks"))]
-    for i, (lab, v, lo, hi, note) in enumerate(rows):
-        y = 2.1 + i * 0.85
-        text(s, VX, y, 1.5, 0.5, lab, 13, DARK, bold=True, anchor=MSO_ANCHOR.MIDDLE)
-        box(s, x0, y + 0.05, v * unit, 0.4, fill=NAVY if i else BLUE, shape=MSO_SHAPE.RECTANGLE)
-        box(s, x0 + lo * unit, y + 0.235, (hi - lo) * unit, 0.03, fill=DARK, shape=MSO_SHAPE.RECTANGLE)
-        for e in (lo, hi):
-            box(s, x0 + e * unit - 0.015, y + 0.1, 0.03, 0.3, fill=DARK, shape=MSO_SHAPE.RECTANGLE)
-        text(s, x0 + hi * unit + 0.1, y, 1.4, 0.5, note, 11, GREY, anchor=MSO_ANCHOR.MIDDLE)
-    box(s, x0, 3.82, 10 * unit, 0.015, fill=LINE, shape=MSO_SHAPE.RECTANGLE)
-    for t in range(0, 11, 2):
-        text(s, x0 + t * unit - 0.2, 3.85, 0.4, 0.3, str(t), 10, GREY, align=PP_ALIGN.CENTER)
-    text(s, VX, 4.35, VW, 0.35, L("Grouping makes a phone number easier to remember"), 13, NAVY, bold=True)
-    box(s, VX, 4.75, 3.3, 0.55, fill=PALE, line=LINE, t="05321234567", size=18, color=DARK, font="Consolas", radius=0.1)
-    text(s, VX + 3.45, 4.75, 2.0, 0.55, L("11 separate digits"), 12, GREY, anchor=MSO_ANCHOR.MIDDLE)
-    box(s, VX, 5.45, 3.3, 0.55, fill=SOFT, line=NAVY, t="0532  123  45  67", size=18, color=NAVY, bold=True, font="Consolas", radius=0.1)
-    text(s, VX + 3.45, 5.45, 2.0, 0.55, L("4 chunks, much easier"), 12, NAVY, bold=True, anchor=MSO_ANCHOR.MIDDLE)
+    """One circle per remembered item, then the phone-number example."""
+    text(s, VX, VY, VW, 0.4, L("How many items can we keep in mind?"), 16, ACCENT, bold=True)
+    d, step = 0.4, 0.46
+    for i, (lab, lo, v, hi, note) in enumerate([("Miller 1956", 5, 7, 9, L("7 ± 2 items")), ("Cowan 2001", 3, 4, 5, L("about 4 chunks"))]):
+        y = 2.05 + i * 0.95
+        text(s, VX, y - 0.08, 1.35, 0.32, lab, 13, DARK, bold=True)
+        text(s, VX, y + 0.2, 1.35, 0.32, note, 12, GREY)
+        for k in range(hi):
+            solid = k < v
+            circle(s, 8.38 + k * step, y, d, str(k + 1), fill=ACCENT if solid else WHITE, line=ACCENT, size=12, color=WHITE if solid else ACCENT)
+    text(s, VX, 3.78, VW, 0.3, L("Filled: typical limit. Empty: top of the range (5–9 and 3–5)."), 12, GREY, italic=True)
+    text(s, VX, 4.3, VW, 0.35, L("Grouping makes a phone number easier to remember"), 14, ACCENT, bold=True)
+    dw = 0.3
+    for k, ch in enumerate("05321234567"):
+        box(s, VX + k * (dw + 0.04), 4.75, dw, 0.5, fill=MUTED, t=ch, size=15, color=DARK, bold=True, radius=0.15)
+    text(s, VX + 3.85, 4.75, 1.65, 0.5, L("11 separate digits"), 12, GREY, anchor=MID)
+    x = VX
+    for g in ("0532", "123", "45", "67"):
+        w = len(g) * 0.24 + 0.2
+        box(s, x, 5.5, w, 0.5, fill=ACCENT, t=g, size=15, color=WHITE, bold=True, radius=0.2)
+        x += w + 0.1
+    text(s, VX + 3.85, 5.5, 1.65, 0.5, L("4 chunks, easier"), 12, ACCENT, bold=True, anchor=MID)
 
 
 def before_after(s):
-    for col, (x, label) in enumerate([(7.25, L("Before, 9 equal choices")), (10.05, L("After, one main action"))]):
-        text(s, x - 0.2, VY, 2.6, 0.35, label, 13, NAVY if col else GREY, bold=True, align=PP_ALIGN.CENTER)
-        sx, sy, sw, sh = phone(s, x, 1.95, 2.2, 4.2)
-        if col == 0:
+    """Nine equal choices against one main action."""
+    for col, x, title, verdict in ((GREY, 7.25, L("9 choices"), L("slower decision")), (ACCENT, 10.05, L("1 main action"), L("faster decision"))):
+        sx, sy, sw, sh = phone(s, x, 1.5, 2.2, 3.95, col)
+        if col == GREY:
             names = [L("Book"), L("Hotels"), L("Offers"), L("Cars"), L("Map"), L("Tips"), L("Help"), L("News"), L("Login")]
-            bw, bh = (sw - 0.4) / 3, 0.62
+            sx, sw = sx - 0.05, sw + 0.1
+            bw = (sw - 0.08) / 3
             for i, n in enumerate(names):
                 r, c = divmod(i, 3)
-                box(s, sx + 0.1 + c * (bw + 0.1), sy + 0.3 + r * (bh + 0.12), bw, bh, fill=SOFT, t=n, size=9, color=DARK, radius=0.15)
-            for i in range(4):
-                box(s, sx + 0.12, sy + 2.65 + i * 0.17, sw - 0.24 - (i % 2) * 0.4, 0.07, fill=LINE, shape=MSO_SHAPE.RECTANGLE)
+                box(s, sx + c * (bw + 0.04), sy + 0.25 + r * 0.95, bw, 0.85, fill=MUTED, t=n, size=12, color=DARK, radius=0.15)
         else:
-            text(s, sx + 0.1, sy + 0.2, sw - 0.2, 0.4, L("Where to?"), 15, DARK, bold=True)
-            box(s, sx + 0.1, sy + 0.7, sw - 0.2, 0.42, fill=PALE, line=LINE, t=L("Istanbul → Ankara"), size=10, color=DARK, radius=0.2, align=PP_ALIGN.LEFT)
-            box(s, sx + 0.1, sy + 1.22, sw - 0.2, 0.42, fill=PALE, line=LINE, t=L("Fri, 5 Dec · 1 adult"), size=10, color=DARK, radius=0.2, align=PP_ALIGN.LEFT)
-            box(s, sx + 0.1, sy + 2.25, sw - 0.2, 0.55, fill=BLUE, t=L("Search trips"), size=13, color=WHITE, bold=True, radius=0.25)
-            text(s, sx + 0.1, sy + 2.9, sw - 0.2, 0.3, L("More options"), 9, BLUE, align=PP_ALIGN.CENTER)
+            text(s, sx, sy + 0.2, sw, 0.4, L("Where to?"), 18, DARK, bold=True)
+            for k, t in enumerate((L("Istanbul → Ankara"), L("Fri, 4 Dec · 1 adult"))):
+                box(s, sx, sy + 0.75 + k * 0.52, sw, 0.42, fill=WHITE, line=LINE, t=t, size=12, color=DARK, radius=0.2)
+            box(s, sx, sy + 2.0, sw, 0.65, fill=ACCENT, t=L("Search trips"), size=15, color=WHITE, bold=True, radius=0.25)
+            text(s, sx, sy + 2.75, sw, 0.3, L("More options"), 12, GREY, align=CENTER)
+        text(s, x - 0.25, 5.5, 2.7, 0.35, title, 15, col, bold=True, align=CENTER)
+        text(s, x - 0.25, 5.83, 2.7, 0.3, verdict, 12, DARK, italic=True, align=CENTER)
 
 
 def hierarchy_phone(s):
-    sx, sy, sw, sh = phone(s, 7.3, 1.55, 2.55, 4.6)
-    text(s, sx + 0.12, sy + 0.15, sw - 0.24, 0.6, L("Your trip to Ankara"), 18, DARK, bold=True)
-    box(s, sx + 0.12, sy + 0.95, sw - 0.24, 1.5, fill=PALE, line=LINE, radius=0.08)
-    for i, t in enumerate([L("Fri, 5 Dec · 09:30"), L("Seat 12A · Bus 214"), L("Arrival 14:10")]):
-        text(s, sx + 0.22, sy + 1.05 + i * 0.42, sw - 0.44, 0.35, t, 10, GREY)
-    box(s, sx + 0.12, sy + 2.75, sw - 0.24, 0.6, fill=BLUE, t=L("Pay now"), size=15, color=WHITE, bold=True, radius=0.25)
-    text(s, sx + 0.12, sy + 3.45, sw - 0.24, 0.3, L("Change booking"), 9, GREY, align=PP_ALIGN.CENTER)
-    marks = [(sy + 0.25, "1"), (sy + 2.85, "2"), (sy + 1.5, "3")]
-    for yy, n in marks:
-        box(s, sx + sw + 0.2, yy, 0.38, 0.38, fill=NAVY, t=n, size=13, color=WHITE, bold=True, shape=MSO_SHAPE.OVAL)
-    legend = [("1", L("Size"), L("the biggest text is read first")),
-              ("2", L("Contrast"), L("the main button has the strongest contrast")),
-              ("3", L("Grouping"), L("related details sit in one card"))]
-    for i, (n, k, v) in enumerate(legend):
-        y = 2.0 + i * 1.15
-        box(s, 10.55, y, 0.38, 0.38, fill=NAVY, t=n, size=13, color=WHITE, bold=True, shape=MSO_SHAPE.OVAL)
-        text(s, 11.0, y - 0.05, 1.55, 0.35, k, 13, NAVY, bold=True)
-        text(s, 11.0, y + 0.3, 1.55, 0.7, v, 10, GREY)
-
-
-def grip_chart(s):
-    cd = CategoryChartData()
-    cd.categories = ["One hand", "Cradled", "Two hands"]
-    cd.add_series("Share of people touching the screen", (49, 36, 15))
-    gf = s.shapes.add_chart(XL_CHART_TYPE.DOUGHNUT, Inches(VX), Inches(VY), Inches(3.4), Inches(3.4), cd)
-    ch = gf.chart
-    style_chart(ch, 12)
-    ch.has_legend = False
-    plot = ch.plots[0]
-    plot.has_data_labels = True
-    dl = plot.data_labels
-    dl.number_format, dl.number_format_is_linked = L('0"%"'), False
-    dl.font.size, dl.font.bold = Pt(14), True
-    dl.font.color.rgb = WHITE
-    for pt, col in zip(plot.series[0].points, (NAVY, BLUE, GREY)):
-        pt.format.fill.solid()
-        pt.format.fill.fore_color.rgb = col
-    text(s, VX + 0.95, VY + 1.75, 1.5, 0.6, "n = 780", 13, GREY, bold=True, align=PP_ALIGN.CENTER)
-    legend = [(NAVY, "49 %  one hand", "thumb does the work"),
-              (BLUE, "36 %  cradled", "one hand holds, other taps"),
-              (GREY, "15 %  two hands", "e.g. typing with both thumbs")]
-    for i, (col, k, v) in enumerate(legend):
-        y = VY + 0.45 + i * 0.9
-        box(s, 10.55, y + 0.05, 0.28, 0.28, fill=col, shape=MSO_SHAPE.RECTANGLE)
-        text(s, 10.92, y, 1.65, 0.35, k, 13, DARK, bold=True)
-        text(s, 10.92, y + 0.33, 1.65, 0.45, v, 10, GREY)
-    box(s, VX, 5.1, VW, 1.05, fill=SOFT, line=NAVY, radius=0.1)
-    text(s, VX + 0.15, 5.12, 1.5, 1.0, "75 %", 30, NAVY, bold=True, anchor=MSO_ANCHOR.MIDDLE)
-    text(s, VX + 1.65, 5.12, VW - 1.8, 1.0, "of users touch the screen only with one thumb (Hoober, 2017)", 13, DARK, anchor=MSO_ANCHOR.MIDDLE)
+    """Phone screen with numbered callouts in reading order."""
+    px, pw = 7.1, 2.5
+    sx, sy, sw, sh = phone(s, px, 1.5, pw, 4.6, ACCENT)
+    text(s, sx, sy + 0.12, sw, 0.75, L("Your trip to Ankara"), 20, DARK, bold=True)
+    box(s, sx, sy + 1.1, sw, 0.7, fill=ACCENT, t=L("Pay now"), size=17, color=WHITE, bold=True, radius=0.25)
+    box(s, sx, sy + 2.1, sw, 1.35, fill=MUTED, radius=0.08)
+    for i, t in enumerate([L("Fri, 4 Dec · 09:30"), L("Seat 12A · Bus 214"), L("Arrival 14:10")]):
+        text(s, sx + 0.1, sy + 2.2 + i * 0.39, sw - 0.2, 0.35, t, 12, DARK)
+    for n, dy, k, v in (("1", 0.3, L("Size"), L("the biggest text is read first")),
+                        ("2", 1.25, L("Contrast"), L("the only bright colour stands out")),
+                        ("3", 2.55, L("Grouping"), L("related details sit in one card"))):
+        y = sy + dy
+        arrow(s, 10.05, y + 0.21, px + pw + 0.04, y + 0.21, LINE, 1.5)
+        circle(s, 10.05, y, 0.42, n, size=15)
+        text(s, 10.6, y - 0.06, 1.95, 0.32, k, 15, ACCENT, bold=True)
+        text(s, 10.6, y + 0.24, 1.95, 0.6, v, 12, DARK)
 
 
 def touch_heatmap(s):
-    sx, sy, sw, sh = phone(s, 7.05, 1.5, 2.6, 4.7)
-    cols = [0.2, 0.6, 0.2]
-    rows = [0.17, 0.66, 0.17]
-    cells = {
-        (0, 0): (HOT_BAD, "12 mm", WHITE), (0, 1): (HOT_WARN, "10–12 mm", DARK), (0, 2): (HOT_BAD, "12 mm", WHITE),
-        (1, 0): (HOT_OK, "", DARK), (1, 1): (HOT_GOOD, L("7 mm\n\nmost\npreferred,\nmost\naccurate"), WHITE), (1, 2): (HOT_OK, "", DARK),
-        (2, 0): (HOT_BAD, "12 mm", WHITE), (2, 1): (HOT_WARN, "10–12 mm", DARK), (2, 2): (HOT_BAD, "12 mm", WHITE),
-    }
+    sx, sy, sw, sh = phone(s, 7.05, 1.5, 2.6, 4.7, ACCENT)
+    cols, rows = [0.22, 0.56, 0.22], [0.17, 0.66, 0.17]
+    edge, corner = (HOT_WARN, L("10–12 mm\napart"), DARK), (HOT_BAD, "12\nmm", WHITE)
+    cells = [[corner, edge, corner],
+             [(HOT_OK, L("side"), DARK), (HOT_GOOD, L("7 mm\n\nmost\npreferred,\nmost\naccurate"), WHITE), (HOT_OK, L("side"), DARK)],
+             [corner, edge, corner]]
     y = sy
     for r, rh in enumerate(rows):
         x = sx
         for c, cw in enumerate(cols):
-            fill, t, fc = cells[(r, c)]
-            box(s, x, y, cw * sw, rh * sh, fill=fill, line=WHITE, t=t, size=12 if r == 1 and c == 1 else 9,
-                color=fc, bold=True, shape=MSO_SHAPE.RECTANGLE, lw=1.5)
+            fill, t, fc = cells[r][c]
+            box(s, x, y, cw * sw, rh * sh, fill=fill, line=WHITE, t=t, size=14 if r == c == 1 else 12,
+                color=fc, bold=True, shape=RECT, lw=1.5)
             x += cw * sw
         y += rh * sh
-    text(s, 9.95, VY, 2.6, 0.6, L("Target size needed for accurate taps"), 13, NAVY, bold=True)
-    legend = [(HOT_GOOD, L("Centre, about 7 mm"), L("preferred for looking and tapping, most accurate")),
-              (HOT_OK, L("Sides"), L("slightly harder than the centre")),
-              (HOT_WARN, L("Top and bottom, 10–12 mm"), L("much harder than the sides")),
+    text(s, 9.95, VY, 2.6, 0.6, L("Size and spacing for accurate taps"), 14, ACCENT, bold=True)
+    legend = [(HOT_GOOD, L("Centre, about 7 mm"), L("preferred, most accurate")),
+              (HOT_OK, L("Sides"), L("less accurate than the centre")),
+              (HOT_WARN, L("Top and bottom edges"), L("10–12 mm between buttons") + f" [{NUM['hoober13b']}]"),
               (HOT_BAD, L("Corners, about 12 mm"), L("least accurate area"))]
     for i, (col, k, v) in enumerate(legend):
-        yy = 2.2 + i * 0.85
-        box(s, 9.95, yy + 0.04, 0.3, 0.3, fill=col, shape=MSO_SHAPE.RECTANGLE)
-        text(s, 10.35, yy, 2.2, 0.35, k, 12, DARK, bold=True)
-        text(s, 10.35, yy + 0.32, 2.2, 0.5, v, 10, GREY)
-    box(s, 9.95, 5.6, 2.55, 0.6, fill=PALE, line=LINE, t=L("With one hand and a bag,\nfar corner errors can be > 30 mm"), size=10, color=DARK, radius=0.1)
+        yy = 2.3 + i * 1.0
+        box(s, 9.95, yy + 0.04, 0.3, 0.3, fill=col, shape=RECT)
+        text(s, 10.35, yy, 2.25, 0.35, k, 14, DARK, bold=True)
+        text(s, 10.35, yy + 0.33, 2.25, 0.5, v, 13, DARK)
 
 
 def attention_chart(s):
+    """Ring chart of viewing time; the legend also carries the numbers."""
+    text(s, VX, VY, VW, 0.4, L("Share of viewing time on a page (2018)"), 16, ACCENT, bold=True, align=CENTER)
     cd = CategoryChartData()
     cd.categories = [L("1st screen"), L("2nd screen"), L("Rest of page")]
     cd.add_series(L("Share of viewing time (2018)"), (57, 17, 26))
-    gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(VX), Inches(VY), Inches(VW), Inches(3.75), cd)
-    ch = gf.chart
-    style_chart(ch, 12)
-    ch.has_legend = False
-    ch.has_title = True
-    ch.chart_title.text_frame.text = L("Share of viewing time on a page (2018)")
-    ch.chart_title.text_frame.paragraphs[0].runs[0].font.size = Pt(14)
-    ch.chart_title.text_frame.paragraphs[0].runs[0].font.bold = True
-    ch.chart_title.text_frame.paragraphs[0].runs[0].font.color.rgb = NAVY
-    va = ch.value_axis
-    va.maximum_scale, va.minimum_scale, va.major_unit = 70, 0, 10
-    va.has_major_gridlines = True
-    va.major_gridlines.format.line.color.rgb = LINE
-    va.tick_labels.number_format, va.tick_labels.number_format_is_linked = L('0"%"'), False
-    va.tick_labels.font.size = Pt(10)
-    va.format.line.fill.background()
-    plot = ch.plots[0]
-    plot.gap_width = 60
-    plot.has_data_labels = True
-    dl = plot.data_labels
-    dl.number_format, dl.number_format_is_linked = L('0"%"'), False
-    dl.position = XL_LABEL_POSITION.OUTSIDE_END
-    dl.font.size, dl.font.bold = Pt(14), True
-    for pt, col in zip(plot.series[0].points, (NAVY, BLUE, LINE)):
+    ch = s.shapes.add_chart(XL_CHART_TYPE.DOUGHNUT, Inches(VX - 0.1), Inches(1.95), Inches(3.3), Inches(3.3), cd).chart
+    ch.has_legend = ch.has_title = False
+    shades = (ACCENT, ACCENT2, LINE)
+    for pt, col in zip(ch.plots[0].series[0].points, shades):
         pt.format.fill.solid()
         pt.format.fill.fore_color.rgb = col
-    box(s, VX, 5.4, VW, 0.75, fill=SOFT, line=NAVY, radius=0.1,
-        t=L("81 % of the time was on the first three screens.\nIn 2010 the first screen got 80 %."), size=12, color=NAVY, bold=True)
+    hole = ch._chartSpace.find(".//{http://schemas.openxmlformats.org/drawingml/2006/chart}holeSize")
+    if hole is not None:
+        hole.set("val", "62")
+    text(s, VX + 0.55, 3.05, 2.0, 0.7, L("57 %"), 32, ACCENT, bold=True, align=CENTER, anchor=MID)
+    text(s, VX + 0.55, 3.72, 2.0, 0.35, L("1st screen"), 13, DARK, align=CENTER)
+    for i, (col, num, lab) in enumerate(zip(shades, (L("57 %"), L("17 %"), L("26 %")), cd.categories)):
+        y = 2.35 + i * 0.9
+        box(s, 10.4, y + 0.1, 0.3, 0.3, fill=col, shape=RECT)
+        text(s, 10.8, y - 0.04, 1.75, 0.38, num, 18, DARK, bold=True)
+        text(s, 10.8, y + 0.33, 1.75, 0.32, lab.label if hasattr(lab, "label") else lab, 12, GREY)
+    box(s, VX, 5.4, VW, 0.75, fill=TINT, radius=0.1,
+        t=L("81 % of the time was on the first three screens.\nIn 2010 the first screen got 80 %."), size=13, color=DARK, bold=True)
 
 
-def summary_phone(s):
-    sx, sy, sw, sh = phone(s, 7.3, 1.55, 2.5, 4.6)
-    zones = [(0.0, 0.22, SOFT, "Title + key info"), (0.22, 0.58, PALE, "Main content\n+ key action"), (0.8, 0.2, SOFT, "Navigation\n(bigger targets)")]
-    for top, frac, col, t in zones:
-        box(s, sx, sy + top * sh, sw, frac * sh, fill=col, line=WHITE, t=t, size=11, color=NAVY, bold=True, shape=MSO_SHAPE.RECTANGLE, lw=2)
-    box(s, sx + 0.25, sy + 0.62 * sh, sw - 0.5, 0.45, fill=BLUE, t="Main action", size=12, color=WHITE, bold=True, radius=0.3)
-    notes = [(sy + 0.05, "Top", "gets the most attention: put the most important content here"),
-             (sy + 0.3 * sh, "Centre", "preferred and most accurate for tapping: key actions"),
-             (sy + 0.78 * sh, "Edges", "least accurate: secondary actions, bigger targets")]
-    for yy, k, v in notes:
-        box(s, sx + sw + 0.2, yy + 0.18, 0.45, 0.03, fill=NAVY, shape=MSO_SHAPE.RECTANGLE)
-        text(s, 10.6, yy, 1.9, 0.35, k, 13, NAVY, bold=True)
-        text(s, 10.6, yy + 0.32, 1.9, 0.75, v, 10, GREY)
+def outline_cards(s):
+    cards = [(L("The basics"), [0]), (L("Simplicity"), [1, 2]), (L("Visual hierarchy"), [3, 4])]
+    for i, (head, items) in enumerate(cards):
+        x = 0.92 + i * 3.95
+        box(s, x, 1.65, 3.6, 3.6, fill=TINT, radius=0.04)
+        box(s, x, 1.65, 3.6, 0.8, fill=ACCENT, t=head, size=20, color=WHITE, bold=True, radius=0.15)
+        for k, it in enumerate(items):
+            y = 2.8 + k * 1.15
+            circle(s, x + 0.2, y, 0.55, str(it + 1), size=18)
+            text(s, x + 0.9, y - 0.12, 2.6, 0.8, C.OUTLINE[it][1], 16, DARK, bold=True, anchor=MID)
+        if i < 2:
+            arrow(s, x + 3.63, 3.45, x + 3.92, 3.45, GREY)
 
 
-VISUALS = {f.__name__: f for f in (ui_diagram, complexity_matrix, memory_chart, before_after, hierarchy_phone,
-                                    grip_chart, touch_heatmap, attention_chart, summary_phone)}
+def closing(s):
+    """Three ideas to remember (same as the closing sentence), then questions."""
+    for i, t in enumerate([L("Keep the screen simple"), L("Guide the eye"), L("Put key things where people look and tap")]):
+        x = 0.92 + i * 3.95
+        box(s, x, 1.65, 3.6, 1.35, fill=ACCENT, radius=0.1)
+        circle(s, x + 0.2, 2.05, 0.55, str(i + 1), fill=WHITE, size=18, color=ACCENT)
+        text(s, x + 0.9, 1.7, 2.6, 1.25, t, 18, WHITE, bold=True, anchor=MID)
+    circle(s, 3.0, 3.65, 1.9, "?", fill=NAVY, size=60)
+    text(s, 5.3, 3.85, 6.5, 0.7, L("Thank you for listening!"), 30, NAVY, bold=True)
+    text(s, 5.3, 4.6, 6.5, 0.6, L("Do you have any questions?"), 22, DARK)
+
+
+VISUALS = {f.__name__: f for f in (ui_diagram, memory_chart, before_after, hierarchy_phone, touch_heatmap, attention_chart)}
 
 # ---------------------------------------------------------------- cover
 for shape in cover.shapes:
@@ -423,16 +409,20 @@ for shape in cover.shapes:
         p.runs[0].font.size = Pt(30)
     elif "Presenter" in full:
         p = tf.paragraphs[0]
-        p.runs[0].text = L("Presenter: [Your Name]")
+        p.runs[0].text = L("Presenter:") + " " + PRESENTER
         for r in list(p.runs)[1:]:
             r._r.getparent().remove(r._r)
 cover.notes_slide.notes_text_frame.text = f"{L('SCRIPT')}\n\n{SP.SPEECH[0][LANG]}\n\n" + (getattr(C, "COVER_NOTE", None) or (
     "This part is about the basics of UI: what a UI is, simplicity, cognitive load and visual hierarchy. "
     "It is a stand-alone part of the topic '" + C.SUBTITLE + "'."))
 
+for el in cover.shapes._spTree.iter("{http://schemas.openxmlformats.org/drawingml/2006/main}t"):
+    el.text = (el.text or "").replace("KARAKUS", "KARAKUŞ")
+
 # ---------------------------------------------------------------- outline
 set_title(outline, L("Outline of this part"))
-set_body(outline, [(0, f"{i}.  {t}") for i, (_, t) in enumerate(C.OUTLINE, 1)], sizes=(22,), bullets=False, plain=True, gap=12)
+ph(outline, idx=1)._element.getparent().remove(ph(outline, idx=1)._element)
+outline_cards(outline)
 outline.notes_slide.notes_text_frame.text = f"{L('SCRIPT')}\n\n{SP.SPEECH[1][LANG]}"
 
 # ---------------------------------------------------------------- content
@@ -440,7 +430,10 @@ content = []
 for i, d in enumerate(C.SLIDES):
     s = proto if i == 0 else clone_slide(PROTO_TREE)
     set_title(s, d["title"])
-    set_body(s, d["bullets"], sizes=(18, 16), width=5.85, bullets=False, plain=True, gap=16)
+    set_body(s, d["bullets"], sizes=(18 if d["visual"] == "ui_diagram" else 20,), width=5.85, bullets=False, plain=True, gap=16)
+    if d["visual"] == "ui_diagram":  # full-width diagram on top, text below it
+        b = ph(s, idx=1)
+        b.top, b.width, b.height = Inches(3.65), Inches(7.4), Inches(2.65)
     VISUALS[d["visual"]](s)
     caption(s, d["caption"])
     s.notes_slide.notes_text_frame.text = (
@@ -448,10 +441,11 @@ for i, d in enumerate(C.SLIDES):
     content.append(s)
 
 # ---------------------------------------------------------------- questions / references
+set_title(questions, L("Summary and questions"))
 if LANG == "tr":
-    set_title(questions, L("Questions"))
     set_title(refs, L("References"))
-set_body(questions, [(0, L("Thank you for listening!")), (0, L("Do you have any questions?"))], sizes=(28,), bullets=False, align="l")
+ph(questions, idx=1)._element.getparent().remove(ph(questions, idx=1)._element)
+closing(questions)
 questions.notes_slide.notes_text_frame.text = f"{L('SCRIPT')}\n\n{SP.SPEECH[8][LANG]}\n\n" + L("Possible questions and short answers:") + "\n\n" + "\n\n".join(f"{L('Q')}: {q}\n{L('A')}: {a}" for q, a in C.QA)
 
 half = (len(C.REFERENCES) + 1) // 2
