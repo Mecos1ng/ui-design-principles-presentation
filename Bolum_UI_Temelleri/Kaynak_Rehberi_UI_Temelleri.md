@@ -5,7 +5,7 @@ Bu dosya ayrı (bağımsız) bölümün kaynak rehberidir: What is UI, sadelik v
 Tüm slayt metinleri kaynaklardan kendi cümlelerimizle yazıldı. Köşeli parantezdeki numaralar ([1], [2] …) References slaytındaki numaralardır.
 Her slaytın sağındaki görselin altında da kaynağı yazıyor ("Data: …" / "Source: …"). Grafikler ve ısı haritası kaynaktaki sayılarla bizim tarafımızdan çizildi; kaynakların kendi resimleri kopyalanmadı.
 
-Konuşma süresi: 488 kelime ≈ 4.1 dk (~120 kelime/dk).
+Konuşma süresi: 473 kelime ≈ 3.9 dk (~120 kelime/dk).
 
 ## Slayt slayt kaynaklar
 
@@ -28,12 +28,12 @@ Tanım NIST'in (ABD Ulusal Standartlar ve Teknoloji Enstitüsü) çevrimiçi sö
 
 **Konuşma metni (İngilizce):**
 
-> The National Institute of Standards and Technology, or NIST, is a standards institute in the United States. NIST says that a user interface is the physical or logical way people interact with a system. On a phone, the screen is the physical part. The menus and icons on the screen are the logical part.
-> UX means user experience. It is the whole experience with a product, and the UI is only one part of it.
+> So, what is a user interface? A standard definition is short: it is the physical or logical way people interact with a system. On a phone, the physical part is the screen we touch. The logical part is what we see on it: the menus, icons and buttons.
+> UX means user experience. It is the whole experience with a product, and the UI is the part of it that we see and touch.
 
 ### Slayt 4 – Cognitive load and our small memory
 
-Bilişsel yük tanımı Nielsen Norman Group yazısından [2]. Yazı iki tür yükten bahsediyor: görevin kendi yükü (intrinsic) ve kötü arayüzün eklediği gereksiz yük (extraneous). Tasarımcı ikincisini kaldırabilir. 7±2 değeri Miller'ın 1956 makalesinde [3], 'yaklaşık 4 parça' değeri Cowan'ın 2001 makalesinde [4]. Grafikteki çubuklar bu iki değeri gösteriyor (Miller: 7, aralık 5–9; Cowan: 4, aralık 3–5). Uçak bileti ve telefon numarası örnekleri bizim.
+Bilişsel yük tanımı Nielsen Norman Group yazısından [2]. Yazı iki tür yükten bahsediyor: görevin kendi yükü (intrinsic) ve kötü arayüzün eklediği gereksiz yük (extraneous). Tasarımcı ikincisini kaldırabilir. 7±2 değeri Miller'ın 1956 makalesinde [3], 'yaklaşık 4 parça' değeri Cowan'ın 2001 makalesinde [4]. Görseldeki daireler bu iki değeri gösteriyor (Miller: 7, aralık 5–9; Cowan: 4, aralık 3–5). Telefon numarası örneği bizim.
 
 **Görselin altındaki kaynak satırı:** Data: Miller, 1956 [3]; Cowan, 2001 [4]. Phone-number example: our own.
 
@@ -42,7 +42,7 @@ Bilişsel yük tanımı Nielsen Norman Group yazısından [2]. Yazı iki tür y�
 - [2] Whitenton (NN/g, 2013): cognitive load = 'the amount of mental resources that is required to operate the system'; intrinsic load (the task) vs. extraneous load (the interface), which designers should eliminate or minimise.
 - [3] Miller (1956): span of immediate memory about seven, plus or minus two.
 - [4] Cowan (2001): central capacity limit of about four chunks.
-- Flight example and phone-number example: our own.
+- Phone-number example: our own.
 
 **Slayttaki maddeler:**
 
@@ -52,8 +52,8 @@ Bilişsel yük tanımı Nielsen Norman Group yazısından [2]. Yazı iki tür y�
 
 **Konuşma metni (İngilizce):**
 
-> Now, cognitive load. This means how hard our brain works when we use an app. The task itself needs some work, but a confusing screen adds extra work, and designers can remove it.
-> Our short-term memory is also small. In 1956, Miller said we can keep about seven things in mind. In 2001, Cowan said the real number is closer to four. Look at the phone number on the slide. Eleven digits in a row are hard to remember, but four small groups are easy.
+> Now, why do simple screens matter? The answer is cognitive load: how hard our brain works when we use an app. A confusing screen adds extra work, and good design can remove it.
+> Our short-term memory is also small. We can keep only about four to seven things in mind at once. Look at the phone number on the slide. Eleven digits in a row are hard to remember, but four small groups are easy. Good apps do the same: they show information in small groups.
 
 ### Slayt 5 – Simple screens are faster to use
 
@@ -76,12 +76,12 @@ Bilişsel yük tanımı Nielsen Norman Group yazısından [2]. Yazı iki tür y�
 
 **Konuşma metni (İngilizce):**
 
-> So how can we make the work easier? We can show less. In 2012, researchers from Google and the University of Basel showed websites to people very quickly. People decided in less than a tenth of a second if a page looked busy, and they liked simple and familiar pages the most.
-> Hick's Law tells us that more choices make us slower. Look at the two screens. The first one has nine buttons, and we don't know where to start. The second one has one big button, so the next step is easy to see.
+> So, we should show less. In one study, people judged a website in less than a tenth of a second, and they liked simple, familiar pages the most.
+> Hick's Law tells us why: more choices make us slower. Look at the two screens. The first one has nine buttons, and we don't know where to start. The second one has one big button, so the next step is easy to see.
 
 ### Slayt 6 – Visual hierarchy guides the eye
 
-Görsel hiyerarşi tanımı, üç araç (renk ve kontrast, boyut, gruplama), 'en fazla 3 yazı boyutu' kuralı ve gözleri kısma testi (squint test) Kelley Gordon'un NN/g yazısından [7]. Sağdaki numaralı telefon ekranı bizim çizimimiz: 1 en büyük yazı, 2 en güçlü kontrast, 3 tek kartta toplanmış detaylar.
+Görsel hiyerarşi tanımı, üç araç (renk ve kontrast, boyut, gruplama), 'en fazla 3 yazı boyutu' kuralı ve gözleri kısma testi (squint test) Kelley Gordon'un NN/g yazısından [7]. Sağdaki numaralı telefon ekranı bizim çizimimiz: 1 en büyük yazı, 2 tek canlı renk, 3 tek kartta toplanmış detaylar.
 
 **Görselin altındaki kaynak satırı:** Definition and tools: Gordon, Nielsen Norman Group (NN/g), 2021 [7]. Screen: our own illustration.
 
@@ -93,13 +93,13 @@ Görsel hiyerarşi tanımı, üç araç (renk ve kontrast, boyut, gruplama), 'en
 **Slayttaki maddeler:**
 
 - Visual hierarchy is the order in which our eyes read a screen [7].
-- We see strong contrast first, big things look more important, and things close together look like one group [7].
+- Big things look more important, strong contrast catches the eye, and things close together look like one group [7].
 - To test a design, half close your eyes and see what is still visible [7].
 
 **Konuşma metni (İngilizce):**
 
-> My next topic is visual hierarchy. This is the order in which our eyes read a screen. Kelley Gordon from the Nielsen Norman Group gives three simple rules. We see strong contrast first. Big things look more important. And things that are close together look like one group.
-> On this screen, we read the big title first, then we see the blue button, and the small details come last. Here is an easy test. Close your eyes a little. The things you can still see are the most important ones.
+> A simple screen is a good start, but we also need to guide the eye. This is visual hierarchy: the order in which we read a screen. It has three rules. Big things look more important. Strong contrast catches our eye. And things that are close together look like one group.
+> On this screen, we read the big title first, then we see the purple button, and the small details come last. Try this test: close your eyes a little. The things you can still see are the most important ones.
 
 ### Slayt 7 – Where users tap best and worst
 
@@ -124,12 +124,12 @@ Kullanıcının en rahat ve en isabetli dokunduğu yer ekranın ORTASI; en az is
 
 **Konuşma metni (İngilizce):**
 
-> Now, where do people really tap? Steven Hoober made more than one thousand three hundred observations of people using their phones. Almost half of the people who touched the screen used only one hand.
-> Look at the map of the screen. People like the centre most, and they tap most accurately there. In the centre, a button of seven millimetres is enough, but in the corners it needs about twelve. So the main buttons should be in the middle, away from the corners.
+> That was the eye. But on a phone, we also use our fingers, so where do people really tap? Almost half of people use their phone with only one hand.
+> On this map, the centre is where people tap most accurately. In the centre, a button of about seven millimetres is enough, but in the corners a button needs about twelve millimetres. So the main buttons should be in the middle, away from the corners.
 
 ### Slayt 8 – Where users look on a web page
 
-%57, %17 ve %81 değerleri Nielsen Norman Group'un 2018 göz izleme (eye-tracking) çalışmasından [13]; 2010'daki değer %80. Grafikteki 'Rest of page' çubuğu %26 = 100 − 57 − 17. Önemli: çalışma masaüstü ekranlarla yapıldı. Telefona uyarlamayı biz yapıyoruz; hoca sorarsa bunu açıkça söyleyin.
+%57, %17 ve %81 değerleri Nielsen Norman Group'un 2018 göz izleme (eye-tracking) çalışmasından [13]; 2010'daki değer %80. Grafikteki 'Rest of page' dilimi %26 = 100 − 57 − 17. Önemli: çalışma masaüstü ekranlarla yapıldı. Telefona uyarlamayı biz yapıyoruz; hoca sorarsa bunu açıkça söyleyin.
 
 **Görselin altındaki kaynak satırı:** Data: Fessenden, Nielsen Norman Group, 2018 [13], eye-tracking study on desktop screens (1920×1080). The phone conclusion is our interpretation.
 
@@ -146,8 +146,8 @@ Kullanıcının en rahat ve en isabetli dokunduğu yer ekranın ORTASI; en az is
 
 **Konuşma metni (İngilizce):**
 
-> Finally, where do people look? In 2018, the Nielsen Norman Group followed people's eyes while they read web pages. People spent fifty-seven percent of their time on the first screen, and only seventeen percent on the second.
-> This study used computer screens. A phone screen is even smaller, so we think the most important information should be at the top.
+> We know where people tap. Finally, where do they look? One eye-tracking study looked at web pages. People spent fifty-seven percent of their time on the first screen, before they scrolled. The second screen got only seventeen percent.
+> That study used computer screens, but we think the lesson is even more important for mobile apps. A phone screen is much smaller, so the most important information should be near the top, where people see it without scrolling.
 
 ## Olası sorular ve cevaplar
 
@@ -161,6 +161,8 @@ Kullanıcının en rahat ve en isabetli dokunduğu yer ekranın ORTASI; en az is
   The Nielsen Norman Group study used desktop screens. We use it as a general pattern: the top of the page gets the most attention. A phone shows even less on the first screen.
 - **What is the squint test?**  
   You half close your eyes and look at the screen. The things you can still see are at the top of the visual hierarchy. It is described in Kelley Gordon's article for the Nielsen Norman Group.
+- **Many apps have the main button at the bottom. Is that wrong?**  
+  No. A bottom button can work well if it is big and away from the corners. Hoober's data is about how accurately people tap.
 - **Was the 17 millisecond study done with mobile apps?**  
   No. It used screenshots of real websites. We think the same effect applies to app screens, but the study itself did not test apps.
 

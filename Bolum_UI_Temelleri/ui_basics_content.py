@@ -65,8 +65,8 @@ dict(
  sources=["{whitenton} Whitenton (NN/g, 2013): cognitive load = 'the amount of mental resources that is required to operate the system'; intrinsic load (the task) vs. extraneous load (the interface), which designers should eliminate or minimise.",
           "{miller} Miller (1956): span of immediate memory about seven, plus or minus two.",
           "{cowan} Cowan (2001): central capacity limit of about four chunks.",
-          "Flight example and phone-number example: our own."],
- tr="Bilişsel yük tanımı Nielsen Norman Group yazısından {whitenton}. Yazı iki tür yükten bahsediyor: görevin kendi yükü (intrinsic) ve kötü arayüzün eklediği gereksiz yük (extraneous). Tasarımcı ikincisini kaldırabilir. 7±2 değeri Miller'ın 1956 makalesinde {miller}, 'yaklaşık 4 parça' değeri Cowan'ın 2001 makalesinde {cowan}. Grafikteki çubuklar bu iki değeri gösteriyor (Miller: 7, aralık 5–9; Cowan: 4, aralık 3–5). Uçak bileti ve telefon numarası örnekleri bizim.",
+          "Phone-number example: our own."],
+ tr="Bilişsel yük tanımı Nielsen Norman Group yazısından {whitenton}. Yazı iki tür yükten bahsediyor: görevin kendi yükü (intrinsic) ve kötü arayüzün eklediği gereksiz yük (extraneous). Tasarımcı ikincisini kaldırabilir. 7±2 değeri Miller'ın 1956 makalesinde {miller}, 'yaklaşık 4 parça' değeri Cowan'ın 2001 makalesinde {cowan}. Görseldeki daireler bu iki değeri gösteriyor (Miller: 7, aralık 5–9; Cowan: 4, aralık 3–5). Telefon numarası örneği bizim.",
 ),
 dict(
  title="Simple screens are faster to use",
@@ -90,13 +90,13 @@ dict(
  caption="Definition and tools: Gordon, Nielsen Norman Group (NN/g), 2021 {gordon}. Screen: our own illustration.",
  bullets=[
   (0, 'Visual hierarchy is the order in which our eyes read a screen {gordon}.'),
-  (0, 'We see strong contrast first, big things look more important, and things close together look like one group {gordon}.'),
+  (0, 'Big things look more important, strong contrast catches the eye, and things close together look like one group {gordon}.'),
   (0, 'To test a design, half close your eyes and see what is still visible {gordon}.'),
  ],
  script=_S[5]["en"],
  sources=["{gordon} Gordon (NN/g, 2021): definition ('the eye is guided to consume each design element in the order of intended importance'); sections Color and Contrast, Scale ('no more than 3 sizes'), Grouping (proximity, common regions) and Squint Test.",
           "The numbered phone screen: our own illustration."],
- tr="Görsel hiyerarşi tanımı, üç araç (renk ve kontrast, boyut, gruplama), 'en fazla 3 yazı boyutu' kuralı ve gözleri kısma testi (squint test) Kelley Gordon'un NN/g yazısından {gordon}. Sağdaki numaralı telefon ekranı bizim çizimimiz: 1 en büyük yazı, 2 en güçlü kontrast, 3 tek kartta toplanmış detaylar.",
+ tr="Görsel hiyerarşi tanımı, üç araç (renk ve kontrast, boyut, gruplama), 'en fazla 3 yazı boyutu' kuralı ve gözleri kısma testi (squint test) Kelley Gordon'un NN/g yazısından {gordon}. Sağdaki numaralı telefon ekranı bizim çizimimiz: 1 en büyük yazı, 2 tek canlı renk, 3 tek kartta toplanmış detaylar.",
 ),
 dict(
  title="Where users tap best and worst",
@@ -128,7 +128,7 @@ dict(
  script=_S[7]["en"],
  sources=["{fessenden} Fessenden (NN/g, 2018): 57 % of page-viewing time above the fold; second screenful 17 %; 81 % in the first three screenfuls; 2010: 80 % above the fold. The study used 1920×1080 desktop screens.",
           "The phone conclusion is our own interpretation."],
- tr="%57, %17 ve %81 değerleri Nielsen Norman Group'un 2018 göz izleme (eye-tracking) çalışmasından {fessenden}; 2010'daki değer %80. Grafikteki 'Rest of page' çubuğu %26 = 100 − 57 − 17. Önemli: çalışma masaüstü ekranlarla yapıldı. Telefona uyarlamayı biz yapıyoruz; hoca sorarsa bunu açıkça söyleyin.",
+ tr="%57, %17 ve %81 değerleri Nielsen Norman Group'un 2018 göz izleme (eye-tracking) çalışmasından {fessenden}; 2010'daki değer %80. Grafikteki 'Rest of page' dilimi %26 = 100 − 57 − 17. Önemli: çalışma masaüstü ekranlarla yapıldı. Telefona uyarlamayı biz yapıyoruz; hoca sorarsa bunu açıkça söyleyin.",
 ),
 ]
 
@@ -143,6 +143,8 @@ QA = [
      "The Nielsen Norman Group study used desktop screens. We use it as a general pattern: the top of the page gets the most attention. A phone shows even less on the first screen."),
     ("What is the squint test?",
      "You half close your eyes and look at the screen. The things you can still see are at the top of the visual hierarchy. It is described in Kelley Gordon's article for the Nielsen Norman Group."),
+    ("Many apps have the main button at the bottom. Is that wrong?",
+     "No. A bottom button can work well if it is big and away from the corners. Hoober's data is about how accurately people tap."),
     ("Was the 17 millisecond study done with mobile apps?",
      "No. It used screenshots of real websites. We think the same effect applies to app screens, but the study itself did not test apps."),
 ]
