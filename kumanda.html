@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Kumanda</title>
+<!--
+  Phone buttons for slide 3 of the UI part. They do not control PowerPoint:
+  the slide builds itself on a timer (see UI_TIMELINE in
+  Bolum_UI_Temelleri/build_ui_basics.py). Tap yellow at 6s and blue at 11s,
+  reading the small counter next to the slide number.
+-->
+<style>
+  html, body { margin: 0; background: #fff; overflow: hidden; }
+  body {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    padding: 10px 0 28px; box-sizing: border-box; min-height: 100vh; min-height: 100dvh;
+    -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  /* chrome bezel */
+  .bezel {
+    /* as big as fits: two circles stacked in the visible height (dvh leaves out Safari's bars) */
+    --d: min(94vw, calc((100vh - 50px) / 2));
+    --d: min(94vw, calc((100dvh - 50px) / 2));
+    flex: none;
+    width: var(--d); height: var(--d); border-radius: 50%;
+    padding: calc(var(--d) * .075); box-sizing: border-box;
+    background:
+      radial-gradient(circle at 50% 50%, transparent 62%, rgba(0,0,0,.25) 66%, transparent 70%),
+      conic-gradient(from 200deg, #fdfdfd, #9a9ea4, #f4f5f6, #7d8187, #e9eaec, #a7abb1, #fdfdfd);
+    box-shadow: 0 calc(var(--d) * .05) calc(var(--d) * .09) rgba(0,0,0,.35),
+                inset 0 2px 3px rgba(255,255,255,.9), inset 0 -2px 4px rgba(0,0,0,.35);
+  }
+  /* glossy cap */
+  button {
+    position: relative; width: 100%; height: 100%; border-radius: 50%;
+    border: 0; padding: 0; cursor: pointer; overflow: hidden;
+    background: radial-gradient(circle at 38% 30%, var(--hi) 0%, var(--base) 45%, var(--deep) 100%);
+    box-shadow: inset 0 0 0 2px rgba(0,0,0,.25), inset 0 -10px 22px rgba(0,0,0,.35),
+                inset 0 8px 18px rgba(255,255,255,.35), 0 0 0 3px rgba(0,0,0,.18);
+    transition: transform .08s, filter .08s;
+  }
+  /* top shine */
+  button::before {
+    content: ""; position: absolute; left: 14%; top: 5%; width: 72%; height: 46%;
+    border-radius: 50%;
+    background: linear-gradient(to bottom, rgba(255,255,255,.85), rgba(255,255,255,0));
+    transition: opacity .08s;
+  }
+  /* small specular dot */
+  button::after {
+    content: ""; position: absolute; left: 24%; top: 17%; width: 14%; height: 9%;
+    border-radius: 50%; background: rgba(255,255,255,.9); filter: blur(2px);
+  }
+  /* once tapped a button stays down until reset */
+  button.on { transform: scale(.93); filter: brightness(.82);
+    box-shadow: inset 0 0 0 2px rgba(0,0,0,.3), inset 0 10px 24px rgba(0,0,0,.45), 0 0 0 3px rgba(0,0,0,.2); }
+  button.on::before { opacity: .35; }
+  #yellow { --hi: #fff6b0; --base: #ffd21f; --deep: #b98500; }
+  #blue   { --hi: #b9dcff; --base: #2f7bf0; --deep: #0b3a96; }
+  a, #reset { position: fixed; left: 12px; bottom: max(8px, env(safe-area-inset-bottom)); font: 12px system-ui, sans-serif; color: #c4c8d0; text-decoration: none; }
+</style>
+</head>
+<body>
+  <div class="bezel"><button id="yellow" aria-label="Sarı buton"></button></div>
+  <div class="bezel"><button id="blue" aria-label="Mavi buton"></button></div>
+  <a href="index.html">‹ site</a>
+  <span id="reset" role="button" style="left:auto;right:12px;cursor:pointer">↺ sıfırla</span>
+<script>
+  // Press feel on tap: vibration where the phone allows it.
+  // A tap presses the button down and it stays down; "sıfırla" raises both.
+  document.querySelectorAll('button').forEach(b => b.addEventListener('pointerdown', () => {
+    if (b.classList.contains('on')) return;
+    if (navigator.vibrate) navigator.vibrate(30);
+    b.classList.add('on');
+  }));
+  document.getElementById('reset').onclick = () => document.querySelectorAll('button').forEach(b => b.classList.remove('on'));
+  // Keep the screen on while this page is open.
+  async function keepAwake() {
+    try { if ('wakeLock' in navigator && document.visibilityState === 'visible') await navigator.wakeLock.request('screen'); } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', keepAwake);
+  keepAwake();
+</script>
+</body>
+</html>

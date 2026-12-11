@@ -25,6 +25,7 @@ header h1{font-size:1.1rem;margin:0}
 nav{display:flex;gap:4px;padding:8px 12px;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 nav button{border:0;background:transparent;color:var(--muted);padding:9px 14px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
 nav button.active{background:var(--brand);color:#fff}
+nav a.navlink{color:var(--muted);padding:9px 14px;border-radius:10px;font-weight:600;white-space:nowrap;text-decoration:none}
 main{max-width:860px;margin:0 auto;padding:16px}
 section{display:none}
 section.active{display:block}
@@ -104,6 +105,7 @@ ul.clean li{margin-bottom:5px}
   <button data-tab="home" class="active">🏠 Home</button>
   <button data-tab="script">📝 My Script</button>
   <button data-tab="ui">🧩 Part 1 · Slides</button>
+  <a class="navlink" href="kumanda.html">🎛️ Kumanda</a>
   <button data-tab="speak">🗣️ Speaking Drill</button>
   <button data-tab="cards">📚 Vocabulary</button>
   <button data-tab="qa">❓ Q&amp;A</button>
@@ -772,7 +774,7 @@ function renderScriptTr(){
   btn.setAttribute('aria-expanded', open);
   $('#scTr').hidden = !open;
   $('#scTr').innerHTML = !open ? '' : '<div class="muted" style="font-size:.85rem;margin-bottom:10px">Orijinal metnin çevirisi. İngilizce metni değiştirirsen burası değişmez.</div>' +
-    UI_PART.map(s => `<div style="margin-bottom:14px"><b>Slayt ${s.n} · ${esc(s.tt)}</b>${subst(s.tr).split(/\n\n+/).map(p=>`<p style="margin:4px 0 0">${esc(p)}</p>`).join('')}</div>`).join('');
+    UI_PART.map(s => `<div style="margin-bottom:14px"><b>Slayt ${s.n} · ${esc(s.tt)}</b><div class="muted" style="font-size:.85rem;margin-top:2px">💡 ${esc(s.tip)}</div>${subst(s.tr).split(/\n\n+/).map(p=>`<p style="margin:4px 0 0">${esc(p)}</p>`).join('')}</div>`).join('');
 }
 $('#scTrBtn').onclick = () => { scTrOpen = !scTrOpen; LS.set('scTrOpen', scTrOpen); renderScriptTr(); };
 function scUpdate(){
@@ -1126,23 +1128,23 @@ const UI_PART = [
 "Cognitive load and our small memory",
 "Simple screens are faster to use",
 "Visual hierarchy guides the eye",
-"Where users tap and where they look"
+"Where users tap best and worst"
 ],
 "st": [
 "Kullanıcı arayüzü nedir?",
 "Bilişsel yük ve küçük hafızamız",
 "Sade ekranlar daha hızlı kullanılır",
 "Görsel hiyerarşi gözü yönlendirir",
-"Kullanıcılar nereye dokunuyor ve nereye bakıyor"
+"Kullanıcılar en iyi ve en kötü nereye dokunuyor"
 ]
 },
 {
 "n": 3,
 "et": "What is a user interface?",
 "tt": "Kullanıcı arayüzü nedir?",
-"tip": "Önce ortadaki mor 'User interface' kutusunu göster. UX'i anlatırken sağ alttaki iç içe dairelere işaret et.",
-"en": "So, what is a user interface? A standard definition is short: it is the physical or logical way people interact with a system. On a phone, the physical part is the screen we touch. The logical part is what we see on it: the menus, icons and buttons.\n\nUX means user experience. It is the whole experience with a product, and the UI is the part of it that we see and touch.",
-"tr": "Peki, kullanıcı arayüzü nedir? Standart bir tanım kısa: insanların bir sistemle etkileşim kurduğu fiziksel veya mantıksal yoldur. Bir telefonda fiziksel kısım, dokunduğumuz ekrandır. Mantıksal kısım ise üzerinde gördüklerimizdir: menüler, ikonlar ve butonlar.\n\nUX, kullanıcı deneyimi demektir. Bir ürünle yaşanan deneyimin tamamıdır; UI ise bunun gördüğümüz ve dokunduğumuz parçasıdır.",
+"tip": "Şema kendiliğinden gelir; sayfa numarasının sağındaki mor sayaca bak. 0s: konuşmaya başla. 6s: SARI butona bas (User kutusu ve UX elipsi gelir), 'First, the user…' de. 11s: MAVİ butona bas (UI kutusu, 1 sn sonra App and data gelir), 'In the middle…' de. Elinle sırayla kutuları göster.",
+"en": "So, what is a user interface? Let's build it step by step. First, the user, and the whole experience around them, the UX. In the middle is the user interface, and behind it, the app and its data.\n\nA standard definition says that a UI is the physical or logical way people interact with a system. On a phone, the physical part is the screen we touch. The logical part is what we see on it: the menus, icons and buttons. For example, when we order food in an app, the menu and the \"Order\" button are both part of the UI. And the UX is the whole experience with the product.",
+"tr": "Peki, kullanıcı arayüzü nedir? Adım adım kuralım. Önce kullanıcı ve onu saran deneyimin tamamı, yani UX. Ortada kullanıcı arayüzü, onun arkasında da uygulama ve verileri var.\n\nStandart bir tanıma göre UI, insanların bir sistemle etkileşim kurduğu fiziksel veya mantıksal yoldur. Bir telefonda fiziksel kısım, dokunduğumuz ekrandır. Mantıksal kısım ise üzerinde gördüklerimizdir: menüler, ikonlar ve butonlar. Örneğin bir uygulamadan yemek sipariş ederken menü de \"Sipariş ver\" butonu da UI'ın parçasıdır. UX ise ürünle yaşanan deneyimin tamamıdır.",
 "se": [
 "The National Institute of Standards and Technology (NIST) defines a user interface (UI) as the physical or logical means by which people interact with a system [1].",
 "On a phone, the screen is the physical part, and the menus and icons on it are the logical part.",
@@ -1213,8 +1215,8 @@ const UI_PART = [
 "et": "Where users tap best and worst",
 "tt": "Kullanıcılar en iyi ve en kötü nereye dokunuyor",
 "tip": "Isı haritasında önce yeşil ortayı, sonra kırmızı köşeleri göster.",
-"en": "That was the eye. But on a phone, we also use our fingers, so where do people really tap? Almost half of people use their phone with only one hand.\n\nOn this map, the centre is where people tap most accurately. In the centre, a button of about seven millimetres is enough, but in the corners a button needs about twelve millimetres. So the main buttons should be in the middle, away from the corners.",
-"tr": "Bu gözdü. Ama telefonda parmaklarımızı da kullanırız; peki insanlar gerçekte nereye dokunuyor? İnsanların neredeyse yarısı telefonunu tek elle kullanıyor.\n\nBu haritada en isabetli dokunuşların yapıldığı yer orta. Ortada yaklaşık yedi milimetrelik bir buton yeterli, ama köşelerde yaklaşık on iki milimetre gerekiyor. Bu yüzden ana butonlar köşelerden uzakta, ortada olmalı.",
+"en": "That was the eye. But on a phone, we also use our fingers, so where do people really tap? Almost half of people use their phone with only one hand.\n\nOn this map, the centre is where people tap most accurately. In the centre, a button of about seven millimetres is enough, but in the corners a button needs about twelve millimetres. So the main buttons should be in the middle, away from the corners. For example, in a shopping app, the \"Buy\" button should be big and easy to reach, not small in a corner. If a button is hard to tap, people miss it and get frustrated.",
+"tr": "Bu gözdü. Ama telefonda parmaklarımızı da kullanırız; peki insanlar gerçekte nereye dokunuyor? İnsanların neredeyse yarısı telefonunu tek elle kullanıyor.\n\nBu haritada en isabetli dokunuşların yapıldığı yer orta. Ortada yaklaşık yedi milimetrelik bir buton yeterli, ama köşelerde yaklaşık on iki milimetre gerekiyor. Bu yüzden ana butonlar köşelerden uzakta, ortada olmalı. Örneğin bir alışveriş uygulamasında \"Satın al\" butonu köşede küçük değil, büyük ve kolay ulaşılır olmalı. Bir butona dokunmak zorsa insanlar ıskalar ve sinirlenir.",
 "se": [
 "Almost half of the people who touched their screen (49 %) used one hand [8].",
 "People prefer the centre of the screen [9], where a 7 millimetre (mm) button is enough, while corners need about 12 mm [10].",
@@ -1228,24 +1230,6 @@ const UI_PART = [
 },
 {
 "n": 8,
-"et": "Where users look on a web page",
-"tt": "Kullanıcılar bir web sayfasında nereye bakıyor",
-"tip": "Halkanın %57'lik mor kısmını göster. 'Even more important for mobile apps' derken yavaşla: bu, araştırmayı bizim konumuza bağlayan cümle.",
-"en": "We know where people tap. Finally, where do they look? One eye-tracking study looked at web pages. People spent fifty-seven percent of their time on the first screen, before they scrolled. The second screen got only seventeen percent.\n\nThat study used computer screens, but we think the lesson is even more important for mobile apps. A phone screen is much smaller, so the most important information should be near the top, where people see it without scrolling.",
-"tr": "İnsanların nereye dokunduğunu biliyoruz. Son olarak, nereye bakıyorlar? Bir göz takibi çalışması web sayfalarını inceledi. İnsanlar zamanlarının yüzde elli yedisini ilk ekranda, yani kaydırmadan önce geçirdi. İkinci ekrana sadece yüzde on yedi kaldı.\n\nO çalışma bilgisayar ekranlarıyla yapıldı, ama bizce bu ders mobil uygulamalar için daha da önemli. Telefon ekranı çok daha küçük, bu yüzden en önemli bilgi, insanların kaydırmadan gördüğü üst kısma yakın olmalı.",
-"se": [
-"In a 2018 eye-tracking study, people spent 57 % of their time on the first screen and only 17 % on the second [13].",
-"People scroll more than in 2010, but the top still gets the most attention [13].",
-"The study used desktop screens. A phone screen is smaller, so we think the most important content should be at the top."
-],
-"st": [
-"2018'deki bir göz izleme çalışmasında insanlar zamanlarının %57'sini ilk ekranda, sadece %17'sini ikinci ekranda geçirdi [13].",
-"İnsanlar 2010'a göre daha çok kaydırıyor ama sayfanın üstü hâlâ en çok dikkati çekiyor [13].",
-"Çalışmada masaüstü ekranlar kullanıldı. Telefon ekranı daha küçük olduğu için bizce en önemli içerik en üstte olmalıdır."
-]
-},
-{
-"n": 9,
 "et": "Closing and handover",
 "tt": "Kapanış ve söz devri",
 "tip": "Üç fikri özetle, sonra 2. konuşmacıya dön ve elinle göster. Sorular 3. part'tan sonra alınacak.",
@@ -1267,11 +1251,11 @@ const UI_PART = [
 ]
 }
 ];
-const UI_QA = [["What is the difference between UI and UX?", "UI means user interface. It is what we see, touch and hear: screens, buttons and sounds. UX means user experience. It is the whole experience with the product. A good UI is one part of a good UX."], ["Where do users tap most on a phone screen?", "Steven Hoober found that people prefer to look at and touch the centre of the screen, and they are most accurate there. About 7 millimetres is enough in the centre. The corners are the least accurate area, about 12 mm."], ["Why do you say 4 chunks and not 7?", "Miller's seven plus or minus two is from 1956. Nelson Cowan reviewed newer research in 2001 and found that the limit is about four chunks. We show both numbers on the slide."], ["Is the 57 percent figure valid for phones?", "The Nielsen Norman Group study used desktop screens. We use it as a general pattern: the top of the page gets the most attention. A phone shows even less on the first screen."], ["What is the squint test?", "You half close your eyes and look at the screen. The things you can still see are at the top of the visual hierarchy. It is described in Kelley Gordon's article for the Nielsen Norman Group."], ["Many apps have the main button at the bottom. Is that wrong?", "No. A bottom button can work well if it is big and away from the corners. Hoober's data is about how accurately people tap."], ["Was the 17 millisecond study done with mobile apps?", "No. It used screenshots of real websites. We think the same effect applies to app screens, but the study itself did not test apps."]];
+const UI_QA = [["What is the difference between UI and UX?", "UI means user interface. It is what we see, touch and hear: screens, buttons and sounds. UX means user experience. It is the whole experience with the product. A good UI is one part of a good UX."], ["Where do users tap most on a phone screen?", "Steven Hoober found that people prefer to look at and touch the centre of the screen, and they are most accurate there. About 7 millimetres is enough in the centre. The corners are the least accurate area, about 12 mm."], ["Why do you say 4 chunks and not 7?", "Miller's seven plus or minus two is from 1956. Nelson Cowan reviewed newer research in 2001 and found that the limit is about four chunks. We show both numbers on the slide."], ["What is the squint test?", "You half close your eyes and look at the screen. The things you can still see are at the top of the visual hierarchy. It is described in Kelley Gordon's article for the Nielsen Norman Group."], ["Many apps have the main button at the bottom. Is that wrong?", "No. A bottom button can work well if it is big and away from the corners. Hoober's data is about how accurately people tap."], ["Was the 17 millisecond study done with mobile apps?", "No. It used screenshots of real websites. We think the same effect applies to app screens, but the study itself did not test apps."]];
 UI_QA.forEach(x => QA.push(x));
 /* Part 1 of the team talk is this UI part */
 TITLES["1"] = "What is UI? Simplicity, Cognitive Load & Visual Hierarchy";
-KEYS["1"] = UI_PART.filter(s => s.n>=3 && s.n<=8).map(s => s.et + ': ' + s.se.join(' '));
+KEYS["1"] = UI_PART.filter(s => s.n>=3 && s.n<=7).map(s => s.et + ': ' + s.se.join(' '));
 SCRIPTS[1] = UI_PART.map(s => s.en).join('\n\n');
 (() => { const st = LS.get('scripts', {}); if (st[1] != null && /Adipat|framework|Steven Hoober|Miller said|This study used computer screens/.test(st[1])) { delete st[1]; LS.set('scripts', st); } })();
 let uiLang = LS.get('uiLang', 'both');

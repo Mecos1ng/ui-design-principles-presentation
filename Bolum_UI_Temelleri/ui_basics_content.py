@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Content of the stand-alone part: What is UI? Simplicity, cognitive load,
-visual hierarchy (with touch / attention data for mobile screens).
+visual hierarchy (with touch data for mobile screens).
 
 Used by build_ui_basics.py. This part is separate from the 3-presenter deck
 in the parent folder (presentation_content.py) and does not change it.
@@ -24,7 +24,6 @@ REFERENCES = {
     'hoober17c': 'S. Hoober, "Design for fingers, touch, and people, part 3," UXmatters, Jul. 10, 2017. Accessed: Nov. 28, 2026. [Online]. Available: https://www.uxmatters.com/mt/archives/2017/07/design-for-fingers-touch-and-people-part-3.php',
     'hoober13b': 'S. Hoober, "Design for fingers and thumbs instead of touch," UXmatters, Nov. 11, 2013. Accessed: Nov. 28, 2026. [Online]. Available: https://www.uxmatters.com/mt/archives/2013/11/design-for-fingers-and-thumbs-instead-of-touch.php',
     'henze': 'N. Henze, E. Rukzio, and S. Boll, "100,000,000 taps: Analysis and improvement of touch performance in the large," in Proc. 13th Int. Conf. Human-Comput. Interact. Mobile Devices Services (MobileHCI \'11), Stockholm, Sweden, 2011, pp. 133–142, doi: 10.1145/2037373.2037395.',
-    'fessenden': 'T. Fessenden, "Scrolling and attention," Nielsen Norman Group, Apr. 15, 2018. Accessed: Nov. 28, 2026. [Online]. Available: https://www.nngroup.com/articles/scrolling-and-attention/',
 }
 
 OUTLINE = [
@@ -32,7 +31,7 @@ OUTLINE = [
     (0, "Cognitive load and our small memory"),
     (0, "Simple screens are faster to use"),
     (0, "Visual hierarchy guides the eye"),
-    (0, "Where users tap and where they look"),
+    (0, "Where users tap best and worst"),
 ]
 
 # visual: name of a drawing function in build_ui_basics.py
@@ -116,20 +115,6 @@ dict(
           "Zone drawing: our own schematic of the values above, not a measured heat map."],
  tr="Kullanıcının en rahat ve en isabetli dokunduğu yer ekranın ORTASI; en az isabetli olduğu yerler KÖŞELER ve üst/alt kenarlar. %49 tek el bilgisi Hoober'ın 2013 gözleminden {hoober13}: 1.333 gözlem, ekrana dokunan 780 kişi. 'Ortaya bakmayı ve dokunmayı tercih ediyorlar' cümlesi Hoober 2017 1. bölümde {hoober17a}. 7 mm (orta) ve 12 mm (köşe) değerleri Hoober 2017 3. bölümde {hoober17c}. 'Üst ve alt kenarlar yanlardan çok daha kötü' ifadesi Hoober'ın 2013 Kasım yazısında {hoober13b}. 120 milyon dokunuş Henze ve arkadaşlarının 2011 çalışmasından {henze}: bir telefon oyunuyla 91.731 kurulumdan 120.626.225 dokunuş toplandı. Isı haritasını bu sayılarla biz çizdik. Yan kenarlar için kaynak kesin bir mm değeri vermiyor, bu yüzden oraya sayı yazmadık.",
 ),
-dict(
- title="Where users look on a web page",
- visual="attention_chart",
- caption="Data: Fessenden, Nielsen Norman Group, 2018 {fessenden}, eye-tracking study on desktop screens (1920×1080). The phone conclusion is our interpretation.",
- bullets=[
-  (0, 'In a 2018 eye-tracking study, people spent 57 % of their time on the first screen and only 17 % on the second {fessenden}.'),
-  (0, 'People scroll more than in 2010, but the top still gets the most attention {fessenden}.'),
-  (0, 'The study used desktop screens. A phone screen is smaller, so we think the most important content should be at the top.'),
- ],
- script=_S[7]["en"],
- sources=["{fessenden} Fessenden (NN/g, 2018): 57 % of page-viewing time above the fold; second screenful 17 %; 81 % in the first three screenfuls; 2010: 80 % above the fold. The study used 1920×1080 desktop screens.",
-          "The phone conclusion is our own interpretation."],
- tr="%57, %17 ve %81 değerleri Nielsen Norman Group'un 2018 göz izleme (eye-tracking) çalışmasından {fessenden}; 2010'daki değer %80. Grafikteki 'Rest of page' dilimi %26 = 100 − 57 − 17. Önemli: çalışma masaüstü ekranlarla yapıldı. Telefona uyarlamayı biz yapıyoruz; hoca sorarsa bunu açıkça söyleyin.",
-),
 ]
 
 QA = [
@@ -139,8 +124,6 @@ QA = [
      "Steven Hoober found that people prefer to look at and touch the centre of the screen, and they are most accurate there. About 7 millimetres is enough in the centre. The corners are the least accurate area, about 12 mm."),
     ("Why do you say 4 chunks and not 7?",
      "Miller's seven plus or minus two is from 1956. Nelson Cowan reviewed newer research in 2001 and found that the limit is about four chunks. We show both numbers on the slide."),
-    ("Is the 57 percent figure valid for phones?",
-     "The Nielsen Norman Group study used desktop screens. We use it as a general pattern: the top of the page gets the most attention. A phone shows even less on the first screen."),
     ("What is the squint test?",
      "You half close your eyes and look at the screen. The things you can still see are at the top of the visual hierarchy. It is described in Kelley Gordon's article for the Nielsen Norman Group."),
     ("Many apps have the main button at the bottom. Is that wrong?",

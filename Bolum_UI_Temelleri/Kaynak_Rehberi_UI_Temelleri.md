@@ -5,7 +5,7 @@ Bu dosya ayrı (bağımsız) bölümün kaynak rehberidir: What is UI, sadelik v
 Tüm slayt metinleri kaynaklardan kendi cümlelerimizle yazıldı. Köşeli parantezdeki numaralar ([1], [2] …) References slaytındaki numaralardır.
 Her slaytın sağındaki görselin altında da kaynağı yazıyor ("Data: …" / "Source: …"). Grafikler ve ısı haritası kaynaktaki sayılarla bizim tarafımızdan çizildi; kaynakların kendi resimleri kopyalanmadı.
 
-Konuşma süresi: 473 kelime ≈ 3.9 dk (~120 kelime/dk).
+Konuşma süresi: 469 kelime ≈ 3.9 dk (~120 kelime/dk).
 
 ## Slayt slayt kaynaklar
 
@@ -28,8 +28,8 @@ Tanım NIST'in (ABD Ulusal Standartlar ve Teknoloji Enstitüsü) çevrimiçi sö
 
 **Konuşma metni (İngilizce):**
 
-> So, what is a user interface? A standard definition is short: it is the physical or logical way people interact with a system. On a phone, the physical part is the screen we touch. The logical part is what we see on it: the menus, icons and buttons.
-> UX means user experience. It is the whole experience with a product, and the UI is the part of it that we see and touch.
+> So, what is a user interface? Let's build it step by step. First, the user, and the whole experience around them, the UX. In the middle is the user interface, and behind it, the app and its data.
+> A standard definition says that a UI is the physical or logical way people interact with a system. On a phone, the physical part is the screen we touch. The logical part is what we see on it: the menus, icons and buttons. For example, when we order food in an app, the menu and the "Order" button are both part of the UI. And the UX is the whole experience with the product.
 
 ### Slayt 4 – Cognitive load and our small memory
 
@@ -125,29 +125,7 @@ Kullanıcının en rahat ve en isabetli dokunduğu yer ekranın ORTASI; en az is
 **Konuşma metni (İngilizce):**
 
 > That was the eye. But on a phone, we also use our fingers, so where do people really tap? Almost half of people use their phone with only one hand.
-> On this map, the centre is where people tap most accurately. In the centre, a button of about seven millimetres is enough, but in the corners a button needs about twelve millimetres. So the main buttons should be in the middle, away from the corners.
-
-### Slayt 8 – Where users look on a web page
-
-%57, %17 ve %81 değerleri Nielsen Norman Group'un 2018 göz izleme (eye-tracking) çalışmasından [13]; 2010'daki değer %80. Grafikteki 'Rest of page' dilimi %26 = 100 − 57 − 17. Önemli: çalışma masaüstü ekranlarla yapıldı. Telefona uyarlamayı biz yapıyoruz; hoca sorarsa bunu açıkça söyleyin.
-
-**Görselin altındaki kaynak satırı:** Data: Fessenden, Nielsen Norman Group, 2018 [13], eye-tracking study on desktop screens (1920×1080). The phone conclusion is our interpretation.
-
-**Kaynak detayı:**
-
-- [13] Fessenden (NN/g, 2018): 57 % of page-viewing time above the fold; second screenful 17 %; 81 % in the first three screenfuls; 2010: 80 % above the fold. The study used 1920×1080 desktop screens.
-- The phone conclusion is our own interpretation.
-
-**Slayttaki maddeler:**
-
-- In a 2018 eye-tracking study, people spent 57 % of their time on the first screen and only 17 % on the second [13].
-- People scroll more than in 2010, but the top still gets the most attention [13].
-- The study used desktop screens. A phone screen is smaller, so we think the most important content should be at the top.
-
-**Konuşma metni (İngilizce):**
-
-> We know where people tap. Finally, where do they look? One eye-tracking study looked at web pages. People spent fifty-seven percent of their time on the first screen, before they scrolled. The second screen got only seventeen percent.
-> That study used computer screens, but we think the lesson is even more important for mobile apps. A phone screen is much smaller, so the most important information should be near the top, where people see it without scrolling.
+> On this map, the centre is where people tap most accurately. In the centre, a button of about seven millimetres is enough, but in the corners a button needs about twelve millimetres. So the main buttons should be in the middle, away from the corners. For example, in a shopping app, the "Buy" button should be big and easy to reach, not small in a corner. If a button is hard to tap, people miss it and get frustrated.
 
 ## Olası sorular ve cevaplar
 
@@ -157,8 +135,6 @@ Kullanıcının en rahat ve en isabetli dokunduğu yer ekranın ORTASI; en az is
   Steven Hoober found that people prefer to look at and touch the centre of the screen, and they are most accurate there. About 7 millimetres is enough in the centre. The corners are the least accurate area, about 12 mm.
 - **Why do you say 4 chunks and not 7?**  
   Miller's seven plus or minus two is from 1956. Nelson Cowan reviewed newer research in 2001 and found that the limit is about four chunks. We show both numbers on the slide.
-- **Is the 57 percent figure valid for phones?**  
-  The Nielsen Norman Group study used desktop screens. We use it as a general pattern: the top of the page gets the most attention. A phone shows even less on the first screen.
 - **What is the squint test?**  
   You half close your eyes and look at the screen. The things you can still see are at the top of the visual hierarchy. It is described in Kelley Gordon's article for the Nielsen Norman Group.
 - **Many apps have the main button at the bottom. Is that wrong?**  
@@ -180,4 +156,3 @@ Kullanıcının en rahat ve en isabetli dokunduğu yer ekranın ORTASI; en az is
 10. [10] S. Hoober, "Design for fingers, touch, and people, part 3," UXmatters, Jul. 10, 2017. Accessed: Nov. 28, 2026. [Online]. Available: https://www.uxmatters.com/mt/archives/2017/07/design-for-fingers-touch-and-people-part-3.php
 11. [11] S. Hoober, "Design for fingers and thumbs instead of touch," UXmatters, Nov. 11, 2013. Accessed: Nov. 28, 2026. [Online]. Available: https://www.uxmatters.com/mt/archives/2013/11/design-for-fingers-and-thumbs-instead-of-touch.php
 12. [12] N. Henze, E. Rukzio, and S. Boll, "100,000,000 taps: Analysis and improvement of touch performance in the large," in Proc. 13th Int. Conf. Human-Comput. Interact. Mobile Devices Services (MobileHCI '11), Stockholm, Sweden, 2011, pp. 133–142, doi: 10.1145/2037373.2037395.
-13. [13] T. Fessenden, "Scrolling and attention," Nielsen Norman Group, Apr. 15, 2018. Accessed: Nov. 28, 2026. [Online]. Available: https://www.nngroup.com/articles/scrolling-and-attention/

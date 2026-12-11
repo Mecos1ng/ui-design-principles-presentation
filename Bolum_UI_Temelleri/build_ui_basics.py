@@ -225,26 +225,108 @@ def circle(s, x, y, d, t="", fill=ACCENT, line=None, size=14, color=WHITE):
     return box(s, x, y, d, d, fill=fill, line=line, t=t, size=size, color=color, bold=True, shape=OVAL, lw=1.5)
 
 
+class _Into:
+    """Lets the drawing helpers add shapes into a group instead of the slide."""
+    def __init__(self, grp):
+        self.shapes = grp.shapes
+
+
 def ui_diagram(s):
-    """Full-width UML boxes on top; UI-inside-UX circles at the bottom right."""
+    """Full-width UML boxes on top; UI-inside-UX circles at the bottom right.
+
+    Drawn as four groups (user, ux, ui, app) so slide 3 can show them one by
+    one; returns {name: group shape}."""
+    g = {k: s.shapes.add_group_shape() for k in ("user", "ux", "ui", "app")}
+    for k, grp in g.items():
+        grp.name = f"Diagram {k}"
     y, h, w = 1.45, 1.95, 3.0
-    boxes = [(0.92, NAVY, "«actor»", L("User"), [L("sees"), L("touches, types, speaks"), L("listens and feels")]),
-             (5.17, ACCENT, "«boundary»", L("User interface (UI)"), [L("physical: screen, buttons"), L("logical: menus, icons, text"), L("sound and vibration")]),
-             (9.42, NAVY, "«system»", L("App and data"), [L("processes the input"), L("stores the data"), L("returns a result")])]
-    for x, col, stereo, name, items in boxes:
-        box(s, x, y, w, h, fill=WHITE, line=col, shape=RECT, lw=2)
-        box(s, x, y, w, 0.72, fill=col, shape=RECT)
-        text(s, x, y + 0.04, w, 0.27, L(stereo), 11, WHITE, italic=True, align=CENTER)
-        text(s, x, y + 0.29, w, 0.4, name, 16, WHITE, bold=True, align=CENTER)
-        text(s, x + 0.15, y + 0.82, w - 0.3, 1.1, "\n".join("+ " + i for i in items), 13, DARK)
-    for x, a, b in ((3.92, L("input"), L("output")), (8.17, L("request"), L("response"))):
-        text(s, x, y + 0.42, 1.25, 0.3, a, 12, ACCENT, bold=True, align=CENTER)
-        arrow(s, x + 0.08, y + 0.78, x + 1.17, y + 0.78)
-        arrow(s, x + 1.17, y + 1.3, x + 0.08, y + 1.3, GREY)
-        text(s, x, y + 1.34, 1.25, 0.3, b, 12, GREY, bold=True, align=CENTER)
-    box(s, 8.6, 3.75, 3.82, 2.45, fill=TINT, line=ACCENT, shape=OVAL, lw=1.5)
-    text(s, 8.9, 3.95, 3.22, 0.6, L("User experience (UX)\nthe whole experience"), 13, ACCENT, bold=True, align=CENTER)
-    box(s, 9.56, 4.75, 1.9, 1.15, fill=ACCENT, t=L("UI\none part of it"), size=13, color=WHITE, bold=True, shape=OVAL)
+    boxes = [("user", 0.92, NAVY, "«actor»", L("User"), [L("sees"), L("touches, types, speaks"), L("listens and feels")]),
+             ("ui", 5.17, ACCENT, "«boundary»", L("User interface (UI)"), [L("physical: screen, buttons"), L("logical: menus, icons, text"), L("sound and vibration")]),
+             ("app", 9.42, NAVY, "«system»", L("App and data"), [L("processes the input"), L("stores the data"), L("returns a result")])]
+    for key, x, col, stereo, name, items in boxes:
+        t = _Into(g[key])
+        box(t, x, y, w, h, fill=WHITE, line=col, shape=RECT, lw=2)
+        box(t, x, y, w, 0.72, fill=col, shape=RECT)
+        text(t, x, y + 0.04, w, 0.27, L(stereo), 11, WHITE, italic=True, align=CENTER)
+        text(t, x, y + 0.29, w, 0.4, name, 16, WHITE, bold=True, align=CENTER)
+        text(t, x + 0.15, y + 0.82, w - 0.3, 1.1, "\n".join("+ " + i for i in items), 13, DARK)
+    # the arrows into a box appear with that box
+    for key, x, a, b in (("ui", 3.92, L("input"), L("output")), ("app", 8.17, L("request"), L("response"))):
+        t = _Into(g[key])
+        text(t, x, y + 0.42, 1.25, 0.3, a, 12, ACCENT, bold=True, align=CENTER)
+        arrow(t, x + 0.08, y + 0.78, x + 1.17, y + 0.78)
+        arrow(t, x + 1.17, y + 1.3, x + 0.08, y + 1.3, GREY)
+        text(t, x, y + 1.34, 1.25, 0.3, b, 12, GREY, bold=True, align=CENTER)
+    t = _Into(g["ux"])
+    box(t, 8.6, 3.75, 3.82, 2.45, fill=TINT, line=ACCENT, shape=OVAL, lw=1.5)
+    text(t, 8.9, 3.95, 3.22, 0.6, L("User experience (UX)\nthe whole experience"), 13, ACCENT, bold=True, align=CENTER)
+    box(t, 9.56, 4.75, 1.9, 1.15, fill=ACCENT, t=L("UI\none part of it"), size=13, color=WHITE, bold=True, shape=OVAL)
+    return g
+
+
+# ---------------------------------------------------------------- slide 3 timeline
+# The diagram builds itself when the slide opens (no clicks): seconds after
+# the slide appears -> groups that fade in. A small seconds counter next to
+# the slide number lets the speaker tap the phone remote (../kumanda.html)
+# at the same moment. Keep in step with speech_script.py (slide 3 tip).
+UI_TIMELINE = [(6, ("ux", "user")), (11, ("ui",)), (12, ("app",))]
+COUNTER_END = 13  # the counter shows 0s ... 12s, then hides
+
+
+def add_timeline(slide, groups):
+    P = "http://schemas.openxmlformats.org/presentationml/2006/main"
+    nid = iter(range(5, 10000))  # 1-4: root, main sequence and the two outer pars
+    pars, bld = [], []
+
+    def set_vis(spid, val, delay):
+        return (f'<p:set><p:cBhvr><p:cTn id="{next(nid)}" dur="1" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn>'
+                f'<p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl><p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr>'
+                f'<p:to><p:strVal val="{val}"/></p:to></p:set>')
+
+    def effect(spid, delay, cls, grp, fade):
+        cid = next(nid)
+        inner = set_vis(spid, "visible" if cls == "entr" else "hidden", 0)
+        if fade:
+            inner += (f'<p:animEffect transition="in" filter="fade"><p:cBhvr><p:cTn id="{next(nid)}" dur="600"/>'
+                      f'<p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl></p:cBhvr></p:animEffect>')
+        preset = 10 if fade else 1
+        return (f'<p:par><p:cTn id="{cid}" presetID="{preset}" presetClass="{cls}" presetSubtype="0" fill="hold" grpId="{grp}" nodeType="withEffect">'
+                f'<p:stCondLst><p:cond delay="{int(delay * 1000)}"/></p:stCondLst><p:childTnLst>{inner}</p:childTnLst></p:cTn></p:par>')
+
+    for sec, keys in UI_TIMELINE:
+        for k in keys:
+            pars.append(effect(groups[k].shape_id, sec, "entr", 0, True))
+
+    # seconds counter, 5 px to the right of the slide number's text
+    num = next(sh for sh in slide.placeholders if "SLIDE_NUMBER" in str(sh.placeholder_format.type))
+    x = (num.left + num.width) / 914400 - 0.1 + 5 / 96   # right-aligned text, 0.1 in inset
+    for t in range(COUNTER_END):
+        tb = text(slide, x, num.top / 914400, 0.3, num.height / 914400, f"{t}s", 11, ACCENT, bold=True, anchor=MID)
+        tb.text_frame.margin_left = tb.text_frame.margin_right = 0
+        tb.name = f"Counter {t}s"
+        pars.append(effect(tb.shape_id, t, "entr", 0, False))
+        pars.append(effect(tb.shape_id, t + 1, "exit", 1, False))
+        bld += [f'<p:bldP spid="{tb.shape_id}" grpId="0" animBg="1"/>', f'<p:bldP spid="{tb.shape_id}" grpId="1" animBg="1"/>']
+
+    xml = (f'<p:timing xmlns:p="{P}"><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst>'
+           '<p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>'
+           f'<p:par><p:cTn id="3" fill="hold"><p:stCondLst><p:cond delay="indefinite"/><p:cond evt="onBegin" delay="0"><p:tn val="2"/></p:cond></p:stCondLst><p:childTnLst>'
+           f'<p:par><p:cTn id="4" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>'
+           + "".join(pars) +
+           '</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par>'
+           '</p:childTnLst></p:cTn><p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst>'
+           '<p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq>'
+           '</p:childTnLst></p:cTn></p:par></p:tnLst>'
+           + (f'<p:bldLst>{"".join(bld)}</p:bldLst>' if bld else "") + '</p:timing>')
+    from lxml import etree
+    sld = slide._element
+    for old in sld.findall(f"{{{P}}}timing"):
+        sld.remove(old)
+    el = etree.fromstring(xml)
+    after = sld.find(f"{{{P}}}transition")
+    if after is None:
+        after = sld.find(f"{{{P}}}clrMapOvr")
+    after.addnext(el) if after is not None else sld.find(f"{{{P}}}cSld").addnext(el)
 
 
 def memory_chart(s):
@@ -340,32 +422,6 @@ def touch_heatmap(s):
         text(s, 10.35, yy + 0.33, 2.25, 0.5, v, 13, DARK)
 
 
-def attention_chart(s):
-    """Ring chart of viewing time; the legend also carries the numbers."""
-    text(s, VX, VY, VW, 0.4, L("Share of viewing time on a page (2018)"), 16, ACCENT, bold=True, align=CENTER)
-    cd = CategoryChartData()
-    cd.categories = [L("1st screen"), L("2nd screen"), L("Rest of page")]
-    cd.add_series(L("Share of viewing time (2018)"), (57, 17, 26))
-    ch = s.shapes.add_chart(XL_CHART_TYPE.DOUGHNUT, Inches(VX - 0.1), Inches(1.95), Inches(3.3), Inches(3.3), cd).chart
-    ch.has_legend = ch.has_title = False
-    shades = (ACCENT, ACCENT2, LINE)
-    for pt, col in zip(ch.plots[0].series[0].points, shades):
-        pt.format.fill.solid()
-        pt.format.fill.fore_color.rgb = col
-    hole = ch._chartSpace.find(".//{http://schemas.openxmlformats.org/drawingml/2006/chart}holeSize")
-    if hole is not None:
-        hole.set("val", "62")
-    text(s, VX + 0.55, 3.05, 2.0, 0.7, L("57 %"), 32, ACCENT, bold=True, align=CENTER, anchor=MID)
-    text(s, VX + 0.55, 3.72, 2.0, 0.35, L("1st screen"), 13, DARK, align=CENTER)
-    for i, (col, num, lab) in enumerate(zip(shades, (L("57 %"), L("17 %"), L("26 %")), cd.categories)):
-        y = 2.35 + i * 0.9
-        box(s, 10.4, y + 0.1, 0.3, 0.3, fill=col, shape=RECT)
-        text(s, 10.8, y - 0.04, 1.75, 0.38, num, 18, DARK, bold=True)
-        text(s, 10.8, y + 0.33, 1.75, 0.32, lab.label if hasattr(lab, "label") else lab, 12, GREY)
-    box(s, VX, 5.4, VW, 0.75, fill=TINT, radius=0.1,
-        t=L("81 % of the time was on the first three screens.\nIn 2010 the first screen got 80 %."), size=13, color=DARK, bold=True)
-
-
 def outline_cards(s):
     cards = [(L("The basics"), [0]), (L("Simplicity"), [1, 2]), (L("Visual hierarchy"), [3, 4])]
     for i, (head, items) in enumerate(cards):
@@ -392,7 +448,7 @@ def closing(s):
     text(s, 5.3, 4.6, 6.5, 0.6, L("Do you have any questions?"), 22, DARK)
 
 
-VISUALS = {f.__name__: f for f in (ui_diagram, memory_chart, before_after, hierarchy_phone, touch_heatmap, attention_chart)}
+VISUALS = {f.__name__: f for f in (ui_diagram, memory_chart, before_after, hierarchy_phone, touch_heatmap)}
 
 # ---------------------------------------------------------------- cover
 for shape in cover.shapes:
@@ -434,7 +490,9 @@ for i, d in enumerate(C.SLIDES):
     if d["visual"] == "ui_diagram":  # full-width diagram on top, text below it
         b = ph(s, idx=1)
         b.top, b.width, b.height = Inches(3.65), Inches(7.4), Inches(2.65)
-    VISUALS[d["visual"]](s)
+    drawn = VISUALS[d["visual"]](s)
+    if d["visual"] == "ui_diagram":
+        add_timeline(s, drawn)
     caption(s, d["caption"])
     s.notes_slide.notes_text_frame.text = (
         f"{L('SCRIPT')}\n\n{d['script']}\n\n{L('SOURCES FOR THIS SLIDE')}\n" + "\n".join("• " + x for x in d["sources"]))
@@ -446,7 +504,7 @@ if LANG == "tr":
     set_title(refs, L("References"))
 ph(questions, idx=1)._element.getparent().remove(ph(questions, idx=1)._element)
 closing(questions)
-questions.notes_slide.notes_text_frame.text = f"{L('SCRIPT')}\n\n{SP.SPEECH[8][LANG]}\n\n" + L("Possible questions and short answers:") + "\n\n" + "\n\n".join(f"{L('Q')}: {q}\n{L('A')}: {a}" for q, a in C.QA)
+questions.notes_slide.notes_text_frame.text = f"{L('SCRIPT')}\n\n{SP.SPEECH[-1][LANG]}\n\n" + L("Possible questions and short answers:") + "\n\n" + "\n\n".join(f"{L('Q')}: {q}\n{L('A')}: {a}" for q, a in C.QA)
 
 half = (len(C.REFERENCES) + 1) // 2
 items = [(0, f"[{i}] {r}") for i, r in enumerate(C.REFERENCES, 1)]
