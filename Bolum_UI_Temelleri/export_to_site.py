@@ -18,8 +18,8 @@ import ui_basics_content_tr as TR
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "index.html")
 
 # ---------------------------------------------------------------- data
-slide_en = {1: [EN.TITLE], 2: [t for _, t in EN.OUTLINE], 9: ["Keep the screen simple", "Guide the eye", "Put key things where people look and tap", "Thank you for listening!", "Do you have any questions?"]}
-slide_tr = {1: [TR.TITLE], 2: [t for _, t in TR.OUTLINE], 9: ["Ekranı sade tut", "Gözü yönlendir", "Önemli şeyleri bakılan ve dokunulan yere koy", "Dinlediğiniz için teşekkürler!", "Sorunuz var mı?"]}
+slide_en = {1: [EN.TITLE], 2: [t for _, t in EN.OUTLINE], 8: ["Keep the screen simple", "Guide the eye", "Put key things where people look and tap", "Thank you for listening!", "Do you have any questions?"]}
+slide_tr = {1: [TR.TITLE], 2: [t for _, t in TR.OUTLINE], 8: ["Ekranı sade tut", "Gözü yönlendir", "Önemli şeyleri bakılan ve dokunulan yere koy", "Dinlediğiniz için teşekkürler!", "Sorunuz var mı?"]}
 for i, (e, t) in enumerate(zip(EN.SLIDES, TR.SLIDES), 3):
     slide_en[i] = [b for _, b in e["bullets"]]
     slide_tr[i] = [b for _, b in t["bullets"]]
@@ -63,7 +63,7 @@ const UI_QA = __QA__;
 UI_QA.forEach(x => QA.push(x));
 /* Part 1 of the team talk is this UI part */
 TITLES["1"] = "What is UI? Simplicity, Cognitive Load & Visual Hierarchy";
-KEYS["1"] = UI_PART.filter(s => s.n>=3 && s.n<=8).map(s => s.et + ': ' + s.se.join(' '));
+KEYS["1"] = UI_PART.filter(s => s.n>=3 && s.n<=7).map(s => s.et + ': ' + s.se.join(' '));
 SCRIPTS[1] = UI_PART.map(s => s.en).join('\n\n');
 (() => { const st = LS.get('scripts', {}); if (st[1] != null && /Adipat|framework|Steven Hoober|Miller said|This study used computer screens/.test(st[1])) { delete st[1]; LS.set('scripts', st); } })();
 let uiLang = LS.get('uiLang', 'both');

@@ -21,7 +21,7 @@ OUTLINE = [
     (0, "Bilişsel yük ve küçük hafızamız"),
     (0, "Sade ekranlar daha hızlı kullanılır"),
     (0, "Görsel hiyerarşi gözü yönlendirir"),
-    (0, "Kullanıcılar nereye dokunuyor ve nereye bakıyor"),
+    (0, "Kullanıcılar en iyi ve en kötü nereye dokunuyor"),
 ]
 
 _TR = [
@@ -75,16 +75,6 @@ dict(
  ],
  script=_S[6]["tr"],
 ),
-dict(
- title="Kullanıcılar bir web sayfasında nereye bakıyor",
- caption="Veri: Fessenden, Nielsen Norman Group, 2018 {fessenden}, masaüstü ekranlarla (1920×1080) göz izleme çalışması. Telefon için çıkarım bizim yorumumuz.",
- bullets=[
-  "2018'deki bir göz izleme çalışmasında insanlar zamanlarının %57'sini ilk ekranda, sadece %17'sini ikinci ekranda geçirdi {fessenden}.",
-  "İnsanlar 2010'a göre daha çok kaydırıyor ama sayfanın üstü hâlâ en çok dikkati çekiyor {fessenden}.",
-  'Çalışmada masaüstü ekranlar kullanıldı. Telefon ekranı daha küçük olduğu için bizce en önemli içerik en üstte olmalıdır.',
- ],
- script=_S[7]["tr"],
-),
 ]
 
 QA = [
@@ -94,8 +84,6 @@ QA = [
      "Steven Hoober'a göre insanlar ekranın ortasına bakmayı ve oraya dokunmayı tercih ediyor ve en isabetli oldukları yer de orası. Ortada yaklaşık 7 milimetre yetiyor. Köşeler en az isabetli yer, orada yaklaşık 12 milimetre gerekiyor."),
     ("Neden 7 değil de 4 parça diyorsunuz?",
      "Miller'ın yedi artı eksi iki değeri 1956'dan. Nelson Cowan 2001'de yeni araştırmaları inceledi ve sınırın yaklaşık dört parça olduğunu buldu. Slaytta iki değeri de gösteriyoruz."),
-    ("%57 değeri telefonlar için de geçerli mi?",
-     "Nielsen Norman Group çalışması masaüstü ekranlarla yapıldı. Biz bunu genel bir eğilim olarak kullanıyoruz: sayfanın üstü en çok dikkati alıyor. Telefonda ilk ekran daha da az içerik gösteriyor."),
     ("Gözleri kısma testi (squint test) nedir?",
      "Gözlerinizi yarı kapatıp ekrana bakarsınız. Hâlâ görebildiğiniz şeyler görsel hiyerarşinin en üstündedir. Bu test Kelley Gordon'un Nielsen Norman Group yazısında anlatılıyor."),
     ("Birçok uygulamada ana buton altta. Bu yanlış mı?",
@@ -168,8 +156,6 @@ LABELS = {
     "Top and bottom edges": "Üst ve alt kenarlar", "10–12 mm between buttons": "butonlar arası 10–12 mm", "10–12 mm\napart": "10–12 mm\naralık", "Size and spacing for accurate taps": "Doğru dokunuş için boyut ve aralık",
     "Corners, about 12 mm": "Köşeler, yaklaşık 12 mm", "least accurate area": "en az isabetli bölge",
     "side": "yan",
-    # attention_chart
-    "57 %": "%57", "17 %": "%17", "26 %": "%26",
     "1st screen": "1. ekran", "2nd screen": "2. ekran", "Rest of page": "Sayfanın geri kalanı",
     "Share of viewing time (2018)": "Bakma süresinin payı (2018)",
     "Share of viewing time on a page (2018)": "Sayfada bakma süresinin dağılımı (2018)",

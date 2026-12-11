@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Slide-by-slide speech for the UI basics part, in English and Turkish.
 
-One entry per slide of UI_Basics_Part.pptx (slides 1-9; the two reference
+One entry per slide of UI_Basics_Part.pptx (slides 1-8; the two reference
 slides are not spoken). Used by build_ui_basics.py (speaker notes),
 build_speech_doc.py (Konusma_Metni.docx) and the coach site (../index.html).
 """
@@ -21,13 +21,13 @@ dict(
 ),
 dict(
  slide=3, en_title="What is a user interface?", tr_title="Kullanıcı arayüzü nedir?",
- tip="Önce ortadaki mor 'User interface' kutusunu göster. UX'i anlatırken sağ alttaki iç içe dairelere işaret et.",
- en="""So, what is a user interface? A standard definition is short: it is the physical or logical way people interact with a system. On a phone, the physical part is the screen we touch. The logical part is what we see on it: the menus, icons and buttons.
+ tip="Şema kendiliğinden gelir; sayfa numarasının sağındaki mor sayaca bak. 0s: konuşmaya başla. 6s: SARI butona bas (User kutusu ve UX elipsi gelir), 'First, the user…' de. 11s: MAVİ butona bas (UI kutusu, 1 sn sonra App and data gelir), 'In the middle…' de. Elinle sırayla kutuları göster.",
+ en="""So, what is a user interface? Let's build it step by step. First, the user, and the whole experience around them, the UX. In the middle is the user interface, and behind it, the app and its data.
 
-UX means user experience. It is the whole experience with a product, and the UI is the part of it that we see and touch.""",
- tr="""Peki, kullanıcı arayüzü nedir? Standart bir tanım kısa: insanların bir sistemle etkileşim kurduğu fiziksel veya mantıksal yoldur. Bir telefonda fiziksel kısım, dokunduğumuz ekrandır. Mantıksal kısım ise üzerinde gördüklerimizdir: menüler, ikonlar ve butonlar.
+A standard definition says that a UI is the physical or logical way people interact with a system. On a phone, the physical part is the screen we touch. The logical part is what we see on it: the menus, icons and buttons. For example, when we order food in an app, the menu and the "Order" button are both part of the UI. And the UX is the whole experience with the product.""",
+ tr="""Peki, kullanıcı arayüzü nedir? Adım adım kuralım. Önce kullanıcı ve onu saran deneyimin tamamı, yani UX. Ortada kullanıcı arayüzü, onun arkasında da uygulama ve verileri var.
 
-UX, kullanıcı deneyimi demektir. Bir ürünle yaşanan deneyimin tamamıdır; UI ise bunun gördüğümüz ve dokunduğumuz parçasıdır.""",
+Standart bir tanıma göre UI, insanların bir sistemle etkileşim kurduğu fiziksel veya mantıksal yoldur. Bir telefonda fiziksel kısım, dokunduğumuz ekrandır. Mantıksal kısım ise üzerinde gördüklerimizdir: menüler, ikonlar ve butonlar. Örneğin bir uygulamadan yemek sipariş ederken menü de "Sipariş ver" butonu da UI'ın parçasıdır. UX ise ürünle yaşanan deneyimin tamamıdır.""",
 ),
 dict(
  slide=4, en_title="Cognitive load and our small memory", tr_title="Bilişsel yük ve küçük hafızamız",
@@ -64,23 +64,13 @@ dict(
  tip="Isı haritasında önce yeşil ortayı, sonra kırmızı köşeleri göster.",
  en="""That was the eye. But on a phone, we also use our fingers, so where do people really tap? Almost half of people use their phone with only one hand.
 
-On this map, the centre is where people tap most accurately. In the centre, a button of about seven millimetres is enough, but in the corners a button needs about twelve millimetres. So the main buttons should be in the middle, away from the corners.""",
+On this map, the centre is where people tap most accurately. In the centre, a button of about seven millimetres is enough, but in the corners a button needs about twelve millimetres. So the main buttons should be in the middle, away from the corners. For example, in a shopping app, the \"Buy\" button should be big and easy to reach, not small in a corner. If a button is hard to tap, people miss it and get frustrated.""",
  tr="""Bu gözdü. Ama telefonda parmaklarımızı da kullanırız; peki insanlar gerçekte nereye dokunuyor? İnsanların neredeyse yarısı telefonunu tek elle kullanıyor.
 
-Bu haritada en isabetli dokunuşların yapıldığı yer orta. Ortada yaklaşık yedi milimetrelik bir buton yeterli, ama köşelerde yaklaşık on iki milimetre gerekiyor. Bu yüzden ana butonlar köşelerden uzakta, ortada olmalı.""",
+Bu haritada en isabetli dokunuşların yapıldığı yer orta. Ortada yaklaşık yedi milimetrelik bir buton yeterli, ama köşelerde yaklaşık on iki milimetre gerekiyor. Bu yüzden ana butonlar köşelerden uzakta, ortada olmalı. Örneğin bir alışveriş uygulamasında \"Satın al\" butonu köşede küçük değil, büyük ve kolay ulaşılır olmalı. Bir butona dokunmak zorsa insanlar ıskalar ve sinirlenir.""",
 ),
 dict(
- slide=8, en_title="Where users look on a web page", tr_title="Kullanıcılar bir web sayfasında nereye bakıyor",
- tip="Halkanın %57'lik mor kısmını göster. 'Even more important for mobile apps' derken yavaşla: bu, araştırmayı bizim konumuza bağlayan cümle.",
- en="""We know where people tap. Finally, where do they look? One eye-tracking study looked at web pages. People spent fifty-seven percent of their time on the first screen, before they scrolled. The second screen got only seventeen percent.
-
-That study used computer screens, but we think the lesson is even more important for mobile apps. A phone screen is much smaller, so the most important information should be near the top, where people see it without scrolling.""",
- tr="""İnsanların nereye dokunduğunu biliyoruz. Son olarak, nereye bakıyorlar? Bir göz takibi çalışması web sayfalarını inceledi. İnsanlar zamanlarının yüzde elli yedisini ilk ekranda, yani kaydırmadan önce geçirdi. İkinci ekrana sadece yüzde on yedi kaldı.
-
-O çalışma bilgisayar ekranlarıyla yapıldı, ama bizce bu ders mobil uygulamalar için daha da önemli. Telefon ekranı çok daha küçük, bu yüzden en önemli bilgi, insanların kaydırmadan gördüğü üst kısma yakın olmalı.""",
-),
-dict(
- slide=9, en_title="Questions", tr_title="Sorular",
+ slide=8, en_title="Questions", tr_title="Sorular",
  tip="Üç fikri söylerken slayttaki 1, 2, 3 kutularını göster. Teşekkür et ve bekle. Soru gelmezse 'UI ile UX farkı' sorusunu kendin hatırlatabilirsin.",
  en="""To sum up my part: keep the screen simple, guide the eye, and put important things where people look and tap. Thank you for listening. I am happy to answer your questions.""",
  tr="""Bölümümü özetlersem: ekranı sade tutun, gözü yönlendirin ve önemli şeyleri insanların baktığı ve dokunduğu yere koyun. Dinlediğiniz için teşekkürler. Sorularınızı memnuniyetle yanıtlarım.""",
