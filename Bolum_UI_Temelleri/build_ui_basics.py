@@ -32,6 +32,7 @@ else:
     import ui_basics_content as C
 LABELS = getattr(C, "LABELS", {})
 import speech_script as SP
+from slide_timeline import add_timeline
 import ui_basics_content as _EN
 NUM = {k: i for i, k in enumerate(_EN.ORDER, 1)}  # citation numbers for text drawn inside visuals
 
@@ -264,71 +265,6 @@ def ui_diagram(s):
     text(t, 8.9, 3.95, 3.22, 0.6, L("User experience (UX)\nthe whole experience"), 13, ACCENT, bold=True, align=CENTER)
     box(t, 9.56, 4.75, 1.9, 1.15, fill=ACCENT, t=L("UI\none part of it"), size=13, color=WHITE, bold=True, shape=OVAL)
     return g
-
-
-# ---------------------------------------------------------------- slide 3 timeline
-# The diagram builds itself when the slide opens (no clicks): seconds after
-# the slide appears -> groups that fade in. A small seconds counter next to
-# the slide number lets the speaker tap the phone remote (../kumanda.html)
-# at the same moment. Keep in step with speech_script.py (slide 3 tip).
-UI_TIMELINE = [(7, ("ux", "user")), (14, ("ui",)), (15, ("app",))]
-COUNTER_END = 16  # the counter shows 0s ... 15s, then hides
-
-
-def add_timeline(slide, groups):
-    P = "http://schemas.openxmlformats.org/presentationml/2006/main"
-    nid = iter(range(5, 10000))  # 1-4: root, main sequence and the two outer pars
-    pars, bld = [], []
-
-    def set_vis(spid, val, delay):
-        return (f'<p:set><p:cBhvr><p:cTn id="{next(nid)}" dur="1" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn>'
-                f'<p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl><p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr>'
-                f'<p:to><p:strVal val="{val}"/></p:to></p:set>')
-
-    def effect(spid, delay, cls, grp, fade):
-        cid = next(nid)
-        inner = set_vis(spid, "visible" if cls == "entr" else "hidden", 0)
-        if fade:
-            inner += (f'<p:animEffect transition="in" filter="fade"><p:cBhvr><p:cTn id="{next(nid)}" dur="600"/>'
-                      f'<p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl></p:cBhvr></p:animEffect>')
-        preset = 10 if fade else 1
-        return (f'<p:par><p:cTn id="{cid}" presetID="{preset}" presetClass="{cls}" presetSubtype="0" fill="hold" grpId="{grp}" nodeType="withEffect">'
-                f'<p:stCondLst><p:cond delay="{int(delay * 1000)}"/></p:stCondLst><p:childTnLst>{inner}</p:childTnLst></p:cTn></p:par>')
-
-    for sec, keys in UI_TIMELINE:
-        for k in keys:
-            pars.append(effect(groups[k].shape_id, sec, "entr", 0, True))
-
-    # seconds counter, 5 px to the right of the slide number's text
-    num = next(sh for sh in slide.placeholders if "SLIDE_NUMBER" in str(sh.placeholder_format.type))
-    x = (num.left + num.width) / 914400 - 0.1 + 5 / 96   # right-aligned text, 0.1 in inset
-    for t in range(COUNTER_END):
-        tb = text(slide, x, num.top / 914400, 0.3, num.height / 914400, f"{t}s", 11, ACCENT, bold=True, anchor=MID)
-        tb.text_frame.margin_left = tb.text_frame.margin_right = 0
-        tb.name = f"Counter {t}s"
-        pars.append(effect(tb.shape_id, t, "entr", 0, False))
-        pars.append(effect(tb.shape_id, t + 1, "exit", 1, False))
-        bld += [f'<p:bldP spid="{tb.shape_id}" grpId="0" animBg="1"/>', f'<p:bldP spid="{tb.shape_id}" grpId="1" animBg="1"/>']
-
-    xml = (f'<p:timing xmlns:p="{P}"><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst>'
-           '<p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>'
-           f'<p:par><p:cTn id="3" fill="hold"><p:stCondLst><p:cond delay="indefinite"/><p:cond evt="onBegin" delay="0"><p:tn val="2"/></p:cond></p:stCondLst><p:childTnLst>'
-           f'<p:par><p:cTn id="4" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>'
-           + "".join(pars) +
-           '</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par>'
-           '</p:childTnLst></p:cTn><p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst>'
-           '<p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq>'
-           '</p:childTnLst></p:cTn></p:par></p:tnLst>'
-           + (f'<p:bldLst>{"".join(bld)}</p:bldLst>' if bld else "") + '</p:timing>')
-    from lxml import etree
-    sld = slide._element
-    for old in sld.findall(f"{{{P}}}timing"):
-        sld.remove(old)
-    el = etree.fromstring(xml)
-    after = sld.find(f"{{{P}}}transition")
-    if after is None:
-        after = sld.find(f"{{{P}}}clrMapOvr")
-    after.addnext(el) if after is not None else sld.find(f"{{{P}}}cSld").addnext(el)
 
 
 def memory_chart(s):
