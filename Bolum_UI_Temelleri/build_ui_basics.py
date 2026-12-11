@@ -250,13 +250,15 @@ def ui_diagram(s):
         text(t, x, y + 0.04, w, 0.27, L(stereo), 11, WHITE, italic=True, align=CENTER)
         text(t, x, y + 0.29, w, 0.4, name, 16, WHITE, bold=True, align=CENTER)
         text(t, x + 0.15, y + 0.82, w - 0.3, 1.1, "\n".join("+ " + i for i in items), 13, DARK)
-    # the arrows into a box appear with that box
-    for key, x, a, b in (("ui", 3.92, L("input"), L("output")), ("app", 8.17, L("request"), L("response"))):
+    # forward arrows appear with the box they point to (input with UI,
+    # request with App); the return arrows (output, response) come with App
+    for x, fwd, ret, key in ((3.92, L("input"), L("output"), "ui"), (8.17, L("request"), L("response"), "app")):
         t = _Into(g[key])
-        text(t, x, y + 0.42, 1.25, 0.3, a, 12, ACCENT, bold=True, align=CENTER)
+        text(t, x, y + 0.42, 1.25, 0.3, fwd, 12, ACCENT, bold=True, align=CENTER)
         arrow(t, x + 0.08, y + 0.78, x + 1.17, y + 0.78)
+        t = _Into(g["app"])
         arrow(t, x + 1.17, y + 1.3, x + 0.08, y + 1.3, GREY)
-        text(t, x, y + 1.34, 1.25, 0.3, b, 12, GREY, bold=True, align=CENTER)
+        text(t, x, y + 1.34, 1.25, 0.3, ret, 12, GREY, bold=True, align=CENTER)
     t = _Into(g["ux"])
     box(t, 8.6, 3.75, 3.82, 2.45, fill=TINT, line=ACCENT, shape=OVAL, lw=1.5)
     text(t, 8.9, 3.95, 3.22, 0.6, L("User experience (UX)\nthe whole experience"), 13, ACCENT, bold=True, align=CENTER)
@@ -269,8 +271,8 @@ def ui_diagram(s):
 # the slide appears -> groups that fade in. A small seconds counter next to
 # the slide number lets the speaker tap the phone remote (../kumanda.html)
 # at the same moment. Keep in step with speech_script.py (slide 3 tip).
-UI_TIMELINE = [(6, ("ux", "user")), (11, ("ui",)), (12, ("app",))]
-COUNTER_END = 13  # the counter shows 0s ... 12s, then hides
+UI_TIMELINE = [(7, ("ux", "user")), (14, ("ui",)), (15, ("app",))]
+COUNTER_END = 16  # the counter shows 0s ... 15s, then hides
 
 
 def add_timeline(slide, groups):
