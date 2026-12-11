@@ -21,11 +21,11 @@ dict(
 ),
 dict(
  slide=3, en_title="What is a user interface?", tr_title="Kullanıcı arayüzü nedir?",
- tip="Şema kendiliğinden gelir; sayfa numarasının sağındaki mor sayaca bak. 0s: konuşmaya başla. 6s: SARI butona bas (User kutusu ve UX elipsi gelir), 'First, the user…' de. 11s: MAVİ butona bas (UI kutusu, 1 sn sonra App and data gelir), 'In the middle…' de. Elinle sırayla kutuları göster.",
- en="""So, what is a user interface? Let's build it step by step. First, the user, and the whole experience around them, the UX. In the middle is the user interface, and behind it, the app and its data.
+ tip="Şema kendiliğinden gelir; sayfa numarasının sağındaki mor sayaca bak. 0s: konuşmaya başla, 'Let me show you with my phone' derken telefonu cebinden çıkar ve kumanda sayfasını aç. 7s: SARI butona bas (User kutusu ve UX elipsi gelir), 'First, the yellow button…' de. 14s: MAVİ butona bas (UI kutusu, 1 sn sonra App and data ve dönüş okları gelir), 'Now the blue button…' de. Sonra telefonu bırak, elinle kutuları göster.",
+ en="""So, what is a user interface? Let me show you with my phone. First, the yellow button. Here is the user, and around them, the UX. Now the blue button. In the middle is the user interface, and behind it, the app and its data.
 
 A standard definition says that a UI is the physical or logical way people interact with a system. On a phone, the physical part is the screen we touch. The logical part is what we see on it: the menus, icons and buttons. For example, when we order food in an app, the menu and the "Order" button are both part of the UI. And the UX is the whole experience with the product.""",
- tr="""Peki, kullanıcı arayüzü nedir? Adım adım kuralım. Önce kullanıcı ve onu saran deneyimin tamamı, yani UX. Ortada kullanıcı arayüzü, onun arkasında da uygulama ve verileri var.
+ tr="""Peki, kullanıcı arayüzü nedir? Size telefonumla göstereyim. Önce sarı buton. İşte kullanıcı ve onu saran UX. Şimdi mavi buton. Ortada kullanıcı arayüzü, onun arkasında da uygulama ve verileri var.
 
 Standart bir tanıma göre UI, insanların bir sistemle etkileşim kurduğu fiziksel veya mantıksal yoldur. Bir telefonda fiziksel kısım, dokunduğumuz ekrandır. Mantıksal kısım ise üzerinde gördüklerimizdir: menüler, ikonlar ve butonlar. Örneğin bir uygulamadan yemek sipariş ederken menü de "Sipariş ver" butonu da UI'ın parçasıdır. UX ise ürünle yaşanan deneyimin tamamıdır.""",
 ),

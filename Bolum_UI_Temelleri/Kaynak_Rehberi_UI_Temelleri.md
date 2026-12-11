@@ -5,7 +5,7 @@ Bu dosya ayrı (bağımsız) bölümün kaynak rehberidir: What is UI, sadelik v
 Tüm slayt metinleri kaynaklardan kendi cümlelerimizle yazıldı. Köşeli parantezdeki numaralar ([1], [2] …) References slaytındaki numaralardır.
 Her slaytın sağındaki görselin altında da kaynağı yazıyor ("Data: …" / "Source: …"). Grafikler ve ısı haritası kaynaktaki sayılarla bizim tarafımızdan çizildi; kaynakların kendi resimleri kopyalanmadı.
 
-Konuşma süresi: 469 kelime ≈ 3.9 dk (~120 kelime/dk).
+Konuşma süresi: 476 kelime ≈ 4.0 dk (~120 kelime/dk).
 
 ## Slayt slayt kaynaklar
 
@@ -28,7 +28,7 @@ Tanım NIST'in (ABD Ulusal Standartlar ve Teknoloji Enstitüsü) çevrimiçi sö
 
 **Konuşma metni (İngilizce):**
 
-> So, what is a user interface? Let's build it step by step. First, the user, and the whole experience around them, the UX. In the middle is the user interface, and behind it, the app and its data.
+> So, what is a user interface? Let me show you with my phone. First, the yellow button. Here is the user, and around them, the UX. Now the blue button. In the middle is the user interface, and behind it, the app and its data.
 > A standard definition says that a UI is the physical or logical way people interact with a system. On a phone, the physical part is the screen we touch. The logical part is what we see on it: the menus, icons and buttons. For example, when we order food in an app, the menu and the "Order" button are both part of the UI. And the UX is the whole experience with the product.
 
 ### Slayt 4 – Cognitive load and our small memory
