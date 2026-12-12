@@ -10,14 +10,14 @@ SPEECH = [
 dict(
  slide=1, en_title="Cover", tr_title="Kapak",
  tip="Gülümse, sınıfa bak, konuyu ve adını söyle. Acele etme.",
- en="""Hello everyone. Our topic today is user interface design principles for mobile applications. My name is Mustafa Emir Çil, and I will start with the basics.""",
- tr="""Herkese merhaba. Bugünkü konumuz mobil uygulamalar için kullanıcı arayüzü tasarım ilkeleri. Benim adım Mustafa Emir Çil ve temellerden başlayacağım.""",
+ en="""Hi everyone I am Mustafa Emir. Our topic today is user interface design principles for mobile applications and I will start with the basics.""",
+ tr="""Herkese merhaba, ben Mustafa Emir. Bugünkü konumuz mobil uygulamalar için kullanıcı arayüzü tasarım ilkeleri ve ben temellerden başlayacağım.""",
 ),
 dict(
  slide=2, en_title="Outline of this part", tr_title="Bu bölümün planı",
- tip="Bu slaytta kısa kal. Üç konuyu sayarken parmağınla 1, 2, 3 say. Sanzhar ve Ege'nin bölümlerini söylerken slayttaki 2. ve 3. kutuyu elinle göster.",
- en="""My part has three steps. First, what a user interface, or UI, is. Second, why simple screens are easier to use. And third, how a good screen guides our eyes and our fingers. After me, Sanzhar will talk about clear screens: grouping, consistency and feedback. Then Ege will talk about making apps safe for everyone: preventing errors, using colour well, and accessibility.""",
- tr="""Benim bölümüm üç adımdan oluşuyor. Birincisi, kullanıcı arayüzünün, yani UI'ın ne olduğu. İkincisi, sade ekranların neden daha kolay kullanıldığı. Üçüncüsü, iyi bir ekranın gözümüzü ve parmaklarımızı nasıl yönlendirdiği. Benden sonra Sanzhar net ekranlardan bahsedecek: gruplama, tutarlılık ve geri bildirim. Ardından Ege, uygulamaları herkes için güvenli hale getirmekten bahsedecek: hataları önlemek, rengi doğru kullanmak ve erişilebilirlik.""",
+ tip="Bu slaytta kısa kal. Üç konuyu sayarken parmağınla 1, 2, 3 say.",
+ en="""My part has three steps. First, what a user interface, or UI. Second, why simple screens are easier to use. And third, how a good screen guides our eyes and our fingers.""",
+ tr="""Benim bölümüm üç adımdan oluşuyor. Birincisi, kullanıcı arayüzünün, yani UI'ın ne olduğu. İkincisi, sade ekranların neden daha kolay kullanıldığı. Üçüncüsü, iyi bir ekranın gözümüzü ve parmaklarımızı nasıl yönlendirdiği.""",
 ),
 dict(
  slide=3, en_title="What is a user interface?", tr_title="Kullanıcı arayüzü nedir?",
