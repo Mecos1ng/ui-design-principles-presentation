@@ -42,10 +42,10 @@ Kısa süreli hafızamız da küçüktür. Aynı anda aklımızda yalnızca yakl
 dict(
  slide=5, en_title="Simple screens are faster to use", tr_title="Sade ekranlar daha hızlı kullanılır",
  tip="'Look at the two screens' derken önce soldaki kalabalık ekranı, sonra sağdaki sade ekranı göster.",
- en="""So, we should show less. In one study, people judged a website in less than a tenth of a second, and they liked simple, familiar pages the most.
+ en="""So, we should show less. In one study, people judged a website in under a tenth of a second and liked simple, familiar pages most. On a small phone screen, this matters even more.
 
 Hick's Law tells us why: more choices make us slower. Look at the two screens. The first one has nine buttons, and we don't know where to start. The second one has one big button, so the next step is easy to see.""",
- tr="""Yani daha az göstermeliyiz. Bir çalışmada insanlar bir web sitesini saniyenin onda birinden kısa sürede değerlendirdi ve en çok sade, tanıdık sayfaları beğendi.
+ tr="""Yani daha az göstermeliyiz. Bir çalışmada insanlar bir web sitesini saniyenin onda birinden kısa sürede değerlendirdi ve en çok sade, tanıdık sayfaları beğendi. Küçük bir telefon ekranında bu daha da önemli.
 
 Hick Yasası bunun nedenini söyler: seçenekler arttıkça yavaşlarız. İki ekrana bakın. Birincisinde dokuz buton var ve nereden başlayacağımızı bilmiyoruz. İkincisinde tek bir büyük buton var, bu yüzden bir sonraki adım kolayca görülüyor.""",
 ),
@@ -54,18 +54,18 @@ dict(
  tip="Telefondaki 1, 2, 3 numaralarını sırayla göster. Göz kısma testini sınıfla birlikte yap.",
  en="""A simple screen is a good start, but we also need to guide the eye. This is visual hierarchy: the order in which we read a screen. It has three rules. Big things look more important. Strong contrast catches our eye. And things that are close together look like one group.
 
-On this screen, we read the big title first, then we see the purple button, and the small details come last. Try this test: close your eyes a little. The things you can still see are the most important ones.""",
+On this screen, we read the big title first, then we see the purple button, and the small details come last. Try this test: close your eyes a little. The things you can still see are the most important ones. That was the eye.""",
  tr="""Sade bir ekran iyi bir başlangıç, ama gözü yönlendirmemiz de gerekir. Bu görsel hiyerarşidir: bir ekranı okuduğumuz sıra. Üç kuralı var. Büyük şeyler daha önemli görünür. Güçlü kontrast gözümüzü çeker. Birbirine yakın şeyler de tek bir grup gibi görünür.
 
-Bu ekranda önce büyük başlığı okuyoruz, sonra mor butonu görüyoruz ve küçük detaylar en sona kalıyor. Şu testi deneyin: gözlerinizi biraz kısın. Hâlâ görebildiğiniz şeyler en önemli olanlardır.""",
+Bu ekranda önce büyük başlığı okuyoruz, sonra mor butonu görüyoruz ve küçük detaylar en sona kalıyor. Şu testi deneyin: gözlerinizi biraz kısın. Hâlâ görebildiğiniz şeyler en önemli olanlardır. Göz kısmı buydu.""",
 ),
 dict(
  slide=7, en_title="Where users tap best and worst", tr_title="Kullanıcılar en iyi ve en kötü nereye dokunuyor",
  tip="Isı haritasında önce yeşil ortayı, sonra kırmızı köşeleri göster.",
- en="""That was the eye. But on a phone, we also use our fingers, so where do people really tap? Almost half of people use their phone with only one hand.
+ en="""But on a phone, we also use our fingers, so where do people really tap? Almost half of people use their phone with only one hand.
 
 On this map, the centre is where people tap most accurately. In the centre, a button of about seven millimetres is enough, but in the corners a button needs about twelve millimetres. So the main buttons should be in the middle, away from the corners. For example, in a shopping app, the \"Buy\" button should be big and easy to reach, not small in a corner. If a button is hard to tap, people miss it and get frustrated.""",
- tr="""Bu gözdü. Ama telefonda parmaklarımızı da kullanırız; peki insanlar gerçekte nereye dokunuyor? İnsanların neredeyse yarısı telefonunu tek elle kullanıyor.
+ tr="""Ama telefonda parmaklarımızı da kullanırız; peki insanlar gerçekte nereye dokunuyor? İnsanların neredeyse yarısı telefonunu tek elle kullanıyor.
 
 Bu haritada en isabetli dokunuşların yapıldığı yer orta. Ortada yaklaşık yedi milimetrelik bir buton yeterli, ama köşelerde yaklaşık on iki milimetre gerekiyor. Bu yüzden ana butonlar köşelerden uzakta, ortada olmalı. Örneğin bir alışveriş uygulamasında \"Satın al\" butonu köşede küçük değil, büyük ve kolay ulaşılır olmalı. Bir butona dokunmak zorsa insanlar ıskalar ve sinirlenir.""",
 ),
