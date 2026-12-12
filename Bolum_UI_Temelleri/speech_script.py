@@ -81,8 +81,8 @@ dict(
 HANDOVER = dict(
  en_title="Closing and handover", tr_title="Kapanış ve söz devri",
  tip="Üç fikri özetle, sonra 2. konuşmacıya dön ve elinle göster. Sorular 3. part'tan sonra alınacak.",
- en="""To sum up my part: keep the screen simple, guide the eye, and put important things where people look and tap. Thank you. Now [Name 2] will continue by talking about information presentation.""",
- tr="""Bölümümü özetlersem: ekranı sade tutun, gözü yönlendirin ve önemli şeyleri insanların baktığı ve dokunduğu yere koyun. Teşekkürler. Şimdi [Name 2], bilgi sunumundan bahsederek devam edecek."""
+ en="""To sum up my part: keep the screen simple, guide the eye, and put important things where people look and tap. Thank you. Now Sanzhar will continue by talking about clear screens and grouping.""",
+ tr="""Bölümümü özetlersem: ekranı sade tutun, gözü yönlendirin ve önemli şeyleri insanların baktığı ve dokunduğu yere koyun. Teşekkürler. Şimdi Sanzhar, net ekranlardan ve gruplamadan bahsederek devam edecek."""
 )
 
 def words(lang="en"):
