@@ -13,8 +13,8 @@ from pptx.enum.text import MSO_ANCHOR
 from pptx.util import Inches, Pt
 
 # seconds after the slide appears -> diagram groups that fade in
-UI_TIMELINE = [(7, ("ux", "user")), (14, ("ui",)), (15, ("app",))]
-COUNTER_END = 16  # the counter shows 0s ... 15s, then hides
+UI_TIMELINE = [(10, ("ux", "user")), (18, ("ui",)), (19, ("app",))]
+COUNTER_END = 20  # the counter shows 0s ... 19s, then hides
 COUNTER_COLOR = RGBColor(0x6B, 0x4F, 0xC8)
 P = "http://schemas.openxmlformats.org/presentationml/2006/main"
 
