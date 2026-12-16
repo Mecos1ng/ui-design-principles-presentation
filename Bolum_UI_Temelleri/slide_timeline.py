@@ -3,9 +3,9 @@
 
 When the slide opens, the diagram groups fade in on a timer (no clicks), and
 a small seconds counter next to the slide number lets the speaker tap the
-phone buttons (../kumanda.html) at the same moment. Used by
-build_ui_basics.py and by patch_merged_ui_slide.py for the merged deck.
-Keep the times in step with speech_script.py (slide 3 text and tip).
+phone buttons (../kumanda.html) at the same moment. The final decks no longer
+use it (merged deck v7 and later are static); kept for retime_ui_slide.py and
+patch_merged_ui_slide.py, which made the timed v5 and v6.
 """
 from lxml import etree
 from pptx.dml.color import RGBColor

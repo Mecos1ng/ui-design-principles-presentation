@@ -32,7 +32,6 @@ else:
     import ui_basics_content as C
 LABELS = getattr(C, "LABELS", {})
 import speech_script as SP
-from slide_timeline import add_timeline
 import ui_basics_content as _EN
 NUM = {k: i for i, k in enumerate(_EN.ORDER, 1)}  # citation numbers for text drawn inside visuals
 
@@ -428,9 +427,7 @@ for i, d in enumerate(C.SLIDES):
     if d["visual"] == "ui_diagram":  # full-width diagram on top, text below it
         b = ph(s, idx=1)
         b.top, b.width, b.height = Inches(3.65), Inches(7.4), Inches(2.65)
-    drawn = VISUALS[d["visual"]](s)
-    if d["visual"] == "ui_diagram":
-        add_timeline(s, drawn)
+    VISUALS[d["visual"]](s)
     caption(s, d["caption"])
     s.notes_slide.notes_text_frame.text = (
         f"{L('SCRIPT')}\n\n{d['script']}\n\n{L('SOURCES FOR THIS SLIDE')}\n" + "\n".join("• " + x for x in d["sources"]))
