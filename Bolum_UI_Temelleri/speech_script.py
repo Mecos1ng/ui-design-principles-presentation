@@ -21,11 +21,11 @@ dict(
 ),
 dict(
  slide=3, en_title="What is a user interface?", tr_title="Kullanıcı arayüzü nedir?",
- tip="Şema kendiliğinden gelir; sayfa numarasının sağındaki mor sayaca bak. 0s: konuşmaya başla, 'Let me show you with my phone' derken telefonu cebinden çıkar ve kumanda sayfasını aç. 10s: 'the yellow button' derken SARI butona bas (User kutusu ve UX elipsi gelir). 18s: 'the blue button' derken MAVİ butona bas (UI kutusu, 1 sn sonra App and data ve dönüş okları gelir). Sarıdan sonra oyalanma, mavi cümlesine 8 saniye var. Sonra telefonu bırak, elinle kutuları göster.",
- en="""So, what is a user interface? Let me show you with my phone. First, I will press the yellow button you see at the top, and part of the diagram will appear. This yellow button activated the diagrams. Then I will press the blue button you see at the bottom, and the unfinished UI process will be complete. In the middle is the user interface, and behind it, the app and its data. In fact, this is what we call a UI: the user taps a button on the screen, something happens in the background, and the result is shown back to the user.
+ tip="Şemada soldan sağa git: önce User kutusunu, sonra ortadaki UI kutusunu, sonra App and data kutusunu göster. UX'i söylerken sağ alttaki elipsi göster.",
+ en="""So, what is a user interface? Look at the part in the middle of this diagram. The user taps a button, the app works in the background, and the screen shows the result.
 
 A standard definition says that a UI is the physical or logical way people interact with a system. On a phone, the physical part is the screen we touch. The logical part is what we see on it: the menus, icons and buttons. For example, when we order food in an app, the menu and the "Order" button are both part of the UI. And the UX is the whole experience with the product.""",
- tr="""Peki, kullanıcı arayüzü nedir? Size telefonumla göstereyim. İlk olarak bu gördüğünüz üstteki sarı butona basacağım ve şemanın bir kısmı görünecek. Bu sarı buton, şemaları aktif hale getirdi. Ardından bu gördüğünüz alttaki mavi butona basacağım ve yarım kalan UI süreci tamamlanacak. Ortada kullanıcı arayüzü, onun arkasında da uygulama ve verileri var. Aslında UI dediğimiz şey budur: kullanıcının ekrandaki butona tıklaması, arka planda bir şeylerin olması ve sonucun kullanıcıya yansıtılması.
+ tr="""Peki, kullanıcı arayüzü nedir? Bu şemanın ortasındaki kısma bakın. Kullanıcı bir butona dokunur, uygulama arka planda çalışır ve ekran sonucu gösterir.
 
 Standart bir tanıma göre UI, insanların bir sistemle etkileşim kurduğu fiziksel veya mantıksal yoldur. Bir telefonda fiziksel kısım, dokunduğumuz ekrandır. Mantıksal kısım ise üzerinde gördüklerimizdir: menüler, ikonlar ve butonlar. Örneğin bir uygulamadan yemek sipariş ederken menü de "Sipariş ver" butonu da UI'ın parçasıdır. UX ise ürünle yaşanan deneyimin tamamıdır.""",
 ),
@@ -81,8 +81,8 @@ dict(
 HANDOVER = dict(
  en_title="Closing and handover", tr_title="Kapanış ve söz devri",
  tip="Üç fikri özetle, sonra 2. konuşmacıya dön ve elinle göster. Sorular 3. part'tan sonra alınacak.",
- en="""To sum up my part: keep the screen simple, guide the eye, and put important things where people look and tap. Thank you. Now Sanzhar will continue by talking about clear screens and grouping.""",
- tr="""Bölümümü özetlersem: ekranı sade tutun, gözü yönlendirin ve önemli şeyleri insanların baktığı ve dokunduğu yere koyun. Teşekkürler. Şimdi Sanzhar, net ekranlardan ve gruplamadan bahsederek devam edecek."""
+ en="""To sum up my part: keep the screen simple, guide the eye, and put important things where people look and tap. Thank you. Now Sanzhar will continue.""",
+ tr="""Bölümümü özetlersem: ekranı sade tutun, gözü yönlendirin ve önemli şeyleri insanların baktığı ve dokunduğu yere koyun. Teşekkürler. Şimdi Sanzhar devam edecek."""
 )
 
 def words(lang="en"):
