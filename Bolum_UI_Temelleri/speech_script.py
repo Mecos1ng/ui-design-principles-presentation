@@ -34,20 +34,16 @@ dict(
  tip="Önce 7 ve 4 daireyi, sonra alttaki iki telefon numarasını göster.",
  en="""Now, why do simple screens matter? The answer is cognitive load: how hard our brain works when we use an app. A confusing screen adds extra work, but good design can remove it.
 
-Our short-term memory is also small. We can keep only about four to seven things in mind at once. Look at the phone number on the slide. Eleven digits in a row are hard to remember, but four small groups are easy. Good apps do the same: they show information in small groups.""",
+Our short-term memory is also small. We can keep only about four to seven things in mind at once. Look at the phone number on the slide. Eleven digits in a row are hard to remember, but four small groups are easy. Good apps do the same: they show information in small groups. So, we should show less.""",
  tr="""Peki sade ekranlar neden önemli? Cevap bilişsel yük: bir uygulamayı kullanırken beynimizin ne kadar çalıştığı. Karışık bir ekran fazladan iş ekler, ama iyi bir tasarım bunu kaldırabilir.
 
-Kısa süreli hafızamız da küçüktür. Aynı anda aklımızda yalnızca yaklaşık dört ile yedi şey tutabiliriz. Slayttaki telefon numarasına bakın. Art arda on bir rakamı hatırlamak zordur, ama dört küçük grubu hatırlamak kolaydır. İyi uygulamalar da aynısını yapar: bilgiyi küçük gruplar hâlinde gösterir.""",
+Kısa süreli hafızamız da küçüktür. Aynı anda aklımızda yalnızca yaklaşık dört ile yedi şey tutabiliriz. Slayttaki telefon numarasına bakın. Art arda on bir rakamı hatırlamak zordur, ama dört küçük grubu hatırlamak kolaydır. İyi uygulamalar da aynısını yapar: bilgiyi küçük gruplar hâlinde gösterir. Yani daha az göstermeliyiz.""",
 ),
 dict(
  slide=5, en_title="Simple screens are faster to use", tr_title="Sade ekranlar daha hızlı kullanılır",
  tip="'Look at the two screens' derken önce soldaki kalabalık ekranı, sonra sağdaki sade ekranı göster.",
- en="""So, we should show less. In one study, people judged a website in under a tenth of a second and liked simple, familiar pages most. On a small phone screen, this matters even more.
-
-Hick's Law tells us why: more choices make us slower. Look at the two screens. The first one has nine buttons, so we don't know where to start. The second one has one big button, so the next step is easy to see.""",
- tr="""Yani daha az göstermeliyiz. Bir çalışmada insanlar bir web sitesini saniyenin onda birinden kısa sürede değerlendirdi ve en çok sade, tanıdık sayfaları beğendi. Küçük bir telefon ekranında bu daha da önemli.
-
-Hick Yasası bunun nedenini söyler: seçenekler arttıkça yavaşlarız. İki ekrana bakın. Birincisinde dokuz buton var, bu yüzden nereden başlayacağımızı bilmiyoruz. İkincisinde tek bir büyük buton var, bu yüzden bir sonraki adım kolayca görülüyor.""",
+ en="""Hick's Law tells us why: more choices make us slower. Look at the two screens. The first one has nine buttons, so we don't know where to start. The second one has one big button, so the next step is easy to see.""",
+ tr="""Hick Yasası bunun nedenini söyler: seçenekler arttıkça yavaşlarız. İki ekrana bakın. Birincisinde dokuz buton var, bu yüzden nereden başlayacağımızı bilmiyoruz. İkincisinde tek bir büyük buton var, bu yüzden bir sonraki adım kolayca görülüyor.""",
 ),
 dict(
  slide=6, en_title="Visual hierarchy guides the eye", tr_title="Görsel hiyerarşi gözü yönlendirir",
